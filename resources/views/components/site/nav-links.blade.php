@@ -33,7 +33,7 @@
                     ])
                     @if ($active) aria-current="page" @endif
                 >
-                    <span @class(['w-6 text-[0.62rem] font-medium tracking-[0.2em] tabular-nums', 'text-brand-dark dark:text-brand' => $active, 'text-neutral-400 dark:text-neutral-500' => ! $active]) aria-hidden="true">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                    <span @class(['w-6 caps-sm font-medium tabular-nums', 'text-brand-dark dark:text-brand' => $active, 'text-muted dark:text-neutral-400' => ! $active]) aria-hidden="true">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                     <span class="display-title flex-1 text-[1.45rem] leading-none">{{ $label }}</span>
                     @if ($active)
                         <span class="h-px w-6 bg-brand" aria-hidden="true"></span>

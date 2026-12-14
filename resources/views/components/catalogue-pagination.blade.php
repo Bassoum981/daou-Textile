@@ -5,7 +5,7 @@
 @php
     $pageName = $paginator->getPageName();
     $scrollToTop = "document.getElementById('contenu').scrollIntoView({ behavior: 'smooth' })";
-    $linkClass = 'flex min-w-10 items-center justify-center py-2 text-[0.7rem] tracking-[0.2em] uppercase transition duration-500';
+    $linkClass = 'flex min-w-10 items-center justify-center py-2 caps transition duration-500';
 @endphp
 
 <div>
@@ -24,7 +24,7 @@
             <ol class="hidden items-center gap-1 sm:flex">
                 @foreach ($elements as $element)
                     @if (is_string($element))
-                        <li class="{{ $linkClass }} text-neutral-400">{{ $element }}</li>
+                        <li class="{{ $linkClass }} text-muted">{{ $element }}</li>
                     @else
                         @foreach ($element as $page => $url)
                             <li wire:key="page-{{ $page }}">

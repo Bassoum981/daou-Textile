@@ -14,7 +14,7 @@
         <div class="flex max-w-xl flex-col items-center gap-7 py-24 text-center">
             <img src="{{ asset('images/logo/daou-monogramme-negatif.svg') }}" alt="" class="hero-logo size-20 sm:size-24" width="200" height="200">
             <p class="eyebrow !text-white/60">Erreur 404</p>
-            <h1 class="display-title text-4xl sm:text-5xl">Page introuvable</h1>
+            <h1 class="display-title display-lg">Page introuvable</h1>
             <span class="h-0.5 w-10 bg-brand" aria-hidden="true"></span>
             <p class="leading-relaxed text-white/75">Ce tissu n'est peut-être plus en ligne. Parcourez les collections ou écrivez-nous sur WhatsApp&nbsp;: nous avons souvent des arrivages pas encore photographiés.</p>
             <div class="mt-2 flex w-full flex-col items-center gap-4 sm:w-auto sm:flex-row">

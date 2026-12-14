@@ -13,7 +13,7 @@
                 ] as [$stepTitle, $stepText])
                     <li class="flex flex-col gap-3 bg-paper p-6 sm:p-8 dark:bg-ink" data-reveal style="--reveal-delay: {{ $loop->index * 120 }}ms">
                         <span class="font-display text-3xl text-brand-dark dark:text-brand" aria-hidden="true">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
-                        <p class="display-title text-lg">{{ $stepTitle }}</p>
+                        <p class="display-title display-sm">{{ $stepTitle }}</p>
                         <p class="text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">{{ $stepText }}</p>
                     </li>
                 @endforeach
@@ -26,7 +26,7 @@
             <ul class="divide-y divide-neutral-200 border-y border-ink sm:hidden dark:divide-neutral-800 dark:border-white" data-reveal>
                 @foreach ($zones as $zone)
                     <li class="space-y-3 py-6">
-                        <p class="display-title text-lg">@fr($zone['zone'])</p>
+                        <p class="display-title display-sm">@fr($zone['zone'])</p>
                         <dl class="grid grid-cols-2 gap-4 text-sm">
                             <div>
                                 <dt class="field-label">Délai</dt>
@@ -43,7 +43,7 @@
 
             <table class="hidden w-full text-left sm:table" data-reveal>
                 <caption class="sr-only">Zones, délais et tarifs de livraison</caption>
-                <thead class="text-[0.65rem] tracking-[0.22em] text-muted uppercase dark:text-neutral-400">
+                <thead class="caps text-muted dark:text-neutral-400">
                     <tr class="border-b border-ink dark:border-white">
                         <th scope="col" class="py-4 pr-4 font-medium">Zone</th>
                         <th scope="col" class="py-4 pr-4 font-medium">Délai</th>

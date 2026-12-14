@@ -50,15 +50,54 @@
     }
 }
 
+/*
+ * Typographie : échelle de titres fluide (Cinzel) et deux tailles de petites capitales (Inter).
+ * display-xl couverture · display-lg titre de page · display-md section · display-sm carte / sous-titre.
+ * caps : boutons, onglets, surtitres (11 px) · caps-sm : mentions secondaires (10,5 px, jamais moins).
+ */
+@utility display-xl {
+    font-size: clamp(2.5rem, 1.5rem + 5vw, 4.75rem);
+    line-height: 1.05;
+}
+
+@utility display-lg {
+    font-size: clamp(2.125rem, 1.6rem + 2.6vw, 3.75rem);
+    line-height: 1.1;
+}
+
+@utility display-md {
+    font-size: clamp(1.75rem, 1.45rem + 1.4vw, 2.5rem);
+    line-height: 1.2;
+}
+
+@utility display-sm {
+    font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+    line-height: 1.3;
+}
+
+@utility caps {
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    letter-spacing: var(--caps-tracking, 0.2em);
+    text-transform: uppercase;
+}
+
+@utility caps-sm {
+    font-size: 0.65625rem;
+    line-height: 1.4;
+    letter-spacing: var(--caps-tracking, 0.2em);
+    text-transform: uppercase;
+}
+
 /* Base commune des boutons : déclarée en @utility pour pouvoir l'appliquer aux variantes. */
 @utility btn {
-    @apply inline-flex items-center justify-center gap-3 px-8 py-4 text-[0.72rem] font-semibold tracking-[0.22em] uppercase transition duration-500 ease-(--ease-luxe) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand;
+    @apply inline-flex items-center justify-center gap-3 px-8 py-4 caps font-semibold transition duration-500 ease-(--ease-luxe) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand;
 }
 
 @layer components {
     /* Surtitre : petites capitales très espacées, précédées d'un filet rouge. */
     .eyebrow {
-        @apply inline-flex items-center gap-3 text-[0.68rem] font-medium tracking-(--tracking-luxe) text-muted uppercase dark:text-neutral-400;
+        @apply inline-flex items-center gap-3 caps font-medium text-muted [--caps-tracking:var(--tracking-luxe)] dark:text-neutral-400;
     }
 
     .eyebrow-rule::before {
@@ -84,7 +123,7 @@
 
     /* Lien souligné qui se dessine au survol. */
     .link-luxe {
-        @apply relative inline-flex items-center gap-2 pb-1 text-[0.72rem] font-semibold tracking-[0.22em] uppercase;
+        @apply relative inline-flex items-center gap-2 pb-1 caps font-semibold;
         background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat;
         transition: background-size 0.6s var(--ease-luxe);
     }
@@ -96,11 +135,11 @@
 
     /* Champs : simple filet inférieur. */
     .field {
-        @apply w-full rounded-none border-0 border-b border-neutral-300 bg-transparent px-0 py-3 text-base text-ink placeholder:text-neutral-400 focus:border-ink focus:ring-0 focus:outline-none dark:border-neutral-700 dark:text-white dark:focus:border-white;
+        @apply w-full rounded-none border-0 border-b border-neutral-300 bg-transparent px-0 py-3 text-base text-ink placeholder:text-muted focus:border-ink focus:ring-0 focus:outline-none dark:border-neutral-700 dark:text-white dark:focus:border-white;
     }
 
     .field-label {
-        @apply text-[0.68rem] font-medium tracking-[0.2em] text-muted uppercase dark:text-neutral-400;
+        @apply caps font-medium text-muted dark:text-neutral-400;
     }
 
     /* Photo : zoom très lent au survol du parent .group. */
@@ -285,17 +324,31 @@ html:has(.mobile-menu[open]) {
     }
 }
 
-/* Paragraphes : pas de mot orphelin en fin de bloc ; césure automatique sur petit écran (jamais dans les titres). */
+/*
+ * Texte courant : Inter 400 (seules les graisses 400 à 700 sont auto-hébergées), interligne aéré,
+ * pas de mot orphelin en fin de bloc, jamais de césure. Chiffres à chasse fixe pour prix et compteurs.
+ */
 @layer base {
+    body {
+        line-height: 1.65;
+        font-optical-sizing: auto;
+    }
+
     p,
     li,
     dd {
         text-wrap: pretty;
     }
 
-    @media (max-width: 639px) {
-        p:not(.display-title, .eyebrow) {
-            hyphens: auto;
-        }
+    h1,
+    h2,
+    h3 {
+        text-wrap: balance;
+    }
+
+    data,
+    .price,
+    [data-price] {
+        font-variant-numeric: tabular-nums lining-nums;
     }
 }

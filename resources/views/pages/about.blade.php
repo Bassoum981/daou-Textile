@@ -25,7 +25,7 @@
     <section class="bg-ink text-white">
         <blockquote class="mx-auto flex max-w-3xl flex-col items-center gap-8 px-6 py-24 text-center sm:py-32" data-reveal>
             <span class="h-px w-10 bg-brand" aria-hidden="true"></span>
-            <p class="display-title text-3xl leading-snug sm:text-5xl">«&nbsp;La meilleure qualité est au rendez-vous&nbsp;»</p>
+            <p class="display-title display-lg">«&nbsp;La meilleure qualité est au rendez-vous&nbsp;»</p>
             <footer class="max-w-md text-neutral-400">La confiance dans l'exécution de vos commandes est notre priorité.</footer>
         </blockquote>
     </section>
@@ -36,7 +36,7 @@
             @foreach ($values as [$title, $text])
                 <li class="flex flex-col items-center gap-4 border-t border-neutral-200 pt-8 text-center dark:border-neutral-800" data-reveal style="--reveal-delay: {{ $loop->index * 150 }}ms">
                     <span class="font-display text-sm text-brand-dark dark:text-brand">0{{ $loop->iteration }}</span>
-                    <h3 class="display-title text-2xl">{{ $title }}</h3>
+                    <h3 class="display-title display-sm">{{ $title }}</h3>
                     <p class="max-w-xs leading-relaxed text-neutral-600 dark:text-neutral-400">{{ $text }}</p>
                 </li>
             @endforeach

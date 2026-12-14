@@ -9,7 +9,7 @@
         ['label' => 'Collections', 'url' => $category ? route('catalogue.index') : null],
         $category ? ['label' => $category->name, 'url' => null] : null,
     ]));
-    $tabClass = 'block shrink-0 border-b-2 pb-2 text-[0.68rem] font-medium tracking-[0.22em] uppercase whitespace-nowrap transition duration-500';
+    $tabClass = 'block shrink-0 border-b-2 pb-2 caps font-medium whitespace-nowrap transition duration-500';
     $activeTab = 'border-brand text-ink dark:text-white';
     $idleTab = 'border-transparent text-neutral-500 hover:border-neutral-300 hover:text-ink dark:text-neutral-400 dark:hover:border-neutral-700 dark:hover:text-white';
     // Les collections vides restent accessibles par leur URL mais ne sont pas proposées.
@@ -41,7 +41,7 @@
                         $activeTab => $category?->is($item),
                         $idleTab => ! $category?->is($item),
                     ]) @if ($category?->is($item)) aria-current="page" @endif>
-                        {{ $item->name }} <span class="text-neutral-400 dark:text-neutral-500">{{ $item->visible_products_count }}</span>
+                        {{ $item->name }} <span class="text-muted tabular-nums dark:text-neutral-400">{{ $item->visible_products_count }}</span>
                     </a>
                 </li>
             @endforeach

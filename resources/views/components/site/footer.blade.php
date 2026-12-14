@@ -9,7 +9,7 @@
     <div class="mx-auto max-w-[90rem] px-6 pt-20 pb-28 sm:px-8 sm:pb-16">
         <div class="flex flex-col items-center gap-6 text-center" data-reveal>
             <img src="{{ asset('images/logo/daou-logo-vertical-negatif.svg') }}" alt="Daou Textile" class="h-28 w-auto" width="200" height="200" loading="lazy">
-            <p class="display-title max-w-md text-xl text-white sm:text-2xl">La meilleure qualité est au rendez-vous</p>
+            <p class="display-title display-sm max-w-md text-white">La meilleure qualité est au rendez-vous</p>
             <span class="h-px w-10 bg-brand" aria-hidden="true"></span>
         </div>
 
@@ -47,7 +47,7 @@
             </nav>
         </div>
 
-        <div class="mt-16 flex flex-col gap-2 border-t border-neutral-800 pt-6 text-[0.7rem] tracking-[0.15em] text-neutral-400 uppercase sm:flex-row sm:justify-between">
+        <div class="mt-16 flex flex-col gap-2 border-t border-neutral-800 pt-6 caps text-neutral-400 sm:flex-row sm:justify-between">
             <p>© {{ now()->year }} Daou Textile · Bamako, Mali</p>
             @if (Route::has('legal'))
                 <a href="{{ route('legal') }}" class="transition hover:text-white">Mentions légales</a>

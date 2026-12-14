@@ -25,6 +25,6 @@
         @if ($name !== '')
             <span class="font-display text-base font-semibold tracking-[0.04em]">{{ $name }}</span>
         @endif
-        <span class="text-[0.65rem] tracking-[0.25em] text-muted uppercase dark:text-neutral-400">{{ $role }} · Daou Textile</span>
+        <span class="caps text-muted dark:text-neutral-400">{{ $role }} · Daou Textile</span>
     </figcaption>
 </figure>

@@ -101,7 +101,7 @@ new class extends Component {
         <div class="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:gap-10">
             <div class="relative flex-1">
                 <label for="recherche-catalogue" class="sr-only">Rechercher</label>
-                <x-heroicon-o-magnifying-glass class="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-neutral-400" aria-hidden="true" />
+                <x-heroicon-o-magnifying-glass class="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted" aria-hidden="true" />
                 <input
                     id="recherche-catalogue"
                     type="search"
@@ -151,7 +151,7 @@ new class extends Component {
     </form>
 
     {{-- Résumé --}}
-    <div class="mt-6 flex flex-wrap items-center justify-between gap-2 text-[0.68rem] tracking-[0.2em] text-muted uppercase dark:text-neutral-400" aria-live="polite">
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-2 caps text-muted dark:text-neutral-400" aria-live="polite">
         <p>{{ trans_choice(':count pièce|:count pièces', $this->products->total()) }}</p>
         @if ($this->hasActiveFilters())
             <button type="button" wire:click="resetFilters" class="text-ink underline underline-offset-4 dark:text-white">Effacer les filtres</button>
@@ -175,7 +175,7 @@ new class extends Component {
             </div>
         @else
             <div class="mx-auto flex max-w-md flex-col items-center gap-4 py-20 text-center">
-                <p class="display-title text-2xl">Aucun tissu ne correspond</p>
+                <p class="display-title display-sm">Aucun tissu ne correspond</p>
                 <p class="text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">Essayez d'autres mots ou demandez-nous directement sur WhatsApp&nbsp;: nous avons souvent des arrivages non encore en ligne.</p>
                 @if ($this->hasActiveFilters())
                     <button type="button" wire:click="resetFilters" class="btn-outline mt-4">Effacer les filtres</button>

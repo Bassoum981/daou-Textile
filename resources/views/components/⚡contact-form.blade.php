@@ -74,7 +74,7 @@ new class extends Component {
 <div>
     @if ($sent)
         <div class="border-t border-ink pt-6 dark:border-white" role="status">
-            <p class="display-title text-xl">Merci, votre message est bien envoyé.</p>
+            <p class="display-title display-sm">Merci, votre message est bien envoyé.</p>
             <p class="mt-2 text-sm text-neutral-600 dark:text-neutral-400">Nous vous rappelons très vite. Pour une réponse immédiate, écrivez-nous sur WhatsApp.</p>
         </div>
     @else

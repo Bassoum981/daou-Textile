@@ -19,13 +19,13 @@
         {{-- Centre : navigation desktop --}}
         <nav class="hidden items-center gap-6 lg:flex xl:gap-8" aria-label="Navigation principale">
             {{-- Trait rouge sous l'onglet ouvert ; il se dessine aussi au survol des autres --}}
-            <x-site.nav-links with-home active-class="!text-ink dark:!text-white after:!scale-x-100" class="relative py-2 text-[0.7rem] font-medium tracking-[0.22em] text-neutral-500 uppercase transition duration-500 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-500 after:ease-(--ease-luxe) hover:text-ink hover:after:scale-x-100 dark:text-neutral-400 dark:hover:text-white" />
+            <x-site.nav-links with-home active-class="!text-ink dark:!text-white after:!scale-x-100" class="relative py-2 caps font-medium text-neutral-500 transition duration-500 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-500 after:ease-(--ease-luxe) hover:text-ink hover:after:scale-x-100 dark:text-neutral-400 dark:hover:text-white" />
         </nav>
 
         {{-- Droite : téléphone, commande et menu mobile (sans JavaScript) --}}
         <div class="flex items-center justify-end gap-2 sm:gap-6">
             @if ($phones)
-                <a href="tel:{{ \App\Support\PhoneNumber::normalize($phones[0]) }}" class="hidden text-[0.7rem] font-medium tracking-[0.18em] text-neutral-500 transition hover:text-ink xl:inline dark:text-neutral-400 dark:hover:text-white">
+                <a href="tel:{{ \App\Support\PhoneNumber::normalize($phones[0]) }}" class="hidden caps font-medium text-neutral-500 transition hover:text-ink xl:inline dark:text-neutral-400 dark:hover:text-white">
                     {{ $phones[0] }}
                 </a>
             @endif
@@ -68,7 +68,7 @@
                             <a href="{{ route('whatsapp.order', ['source' => 'home_page']) }}" rel="nofollow" class="btn-solid w-full">Commander sur WhatsApp</a>
                         @endif
                         @if ($socials)
-                            <ul class="flex justify-center gap-6 text-[0.65rem] font-medium tracking-[0.2em] text-muted uppercase dark:text-neutral-400">
+                            <ul class="flex justify-center gap-6 caps font-medium text-muted dark:text-neutral-400">
                                 @foreach ($socials as $network => $url)
                                     <li><a href="{{ $url }}" target="_blank" rel="noopener" class="transition hover:text-ink dark:hover:text-white">{{ $socialLabels[$network] ?? ucfirst($network) }}</a></li>
                                 @endforeach

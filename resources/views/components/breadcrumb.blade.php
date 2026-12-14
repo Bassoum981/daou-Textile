@@ -14,7 +14,7 @@
     ];
 @endphp
 
-<nav aria-label="Fil d'Ariane" {{ $attributes->class('flex text-[0.65rem] tracking-[0.2em] text-muted uppercase dark:text-neutral-400') }}>
+<nav aria-label="Fil d'Ariane" {{ $attributes->class('flex caps text-muted dark:text-neutral-400') }}>
     <ol class="flex flex-wrap items-center justify-center gap-2">
         @foreach ($items as $item)
             <li class="flex items-center gap-2">

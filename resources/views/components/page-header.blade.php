@@ -19,7 +19,7 @@
         @if ($eyebrow)
             <p class="eyebrow !text-white/60">{{ $eyebrow }}</p>
         @endif
-        <h1 class="display-title text-4xl sm:text-5xl lg:text-6xl">{{ $title }}</h1>
+        <h1 class="display-title display-lg">{{ $title }}</h1>
         <span class="h-0.5 w-10 bg-brand" aria-hidden="true"></span>
         @if ($intro)
             <p class="max-w-xl text-base leading-relaxed whitespace-pre-line text-white/75 sm:text-lg">@fr($intro)</p>

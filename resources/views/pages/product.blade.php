@@ -61,7 +61,7 @@
                     </div>
 
                     @if ($images->count() > 1)
-                        <p class="pointer-events-none absolute right-4 bottom-4 bg-white/90 px-3 py-1.5 text-[0.65rem] tracking-[0.2em] text-ink" aria-hidden="true">
+                        <p class="pointer-events-none absolute right-4 bottom-4 bg-white/90 px-3 py-1.5 caps text-ink" aria-hidden="true">
                             <span id="photo-courante">1</span> / {{ $images->count() }}
                         </p>
                         <button type="button" class="absolute top-1/2 left-4 hidden size-11 -translate-y-1/2 items-center justify-center bg-white/90 text-ink transition hover:bg-white disabled:opacity-0 lg:flex" data-gallery-prev aria-label="Photo précédente" disabled>
@@ -104,9 +104,9 @@
 
             <div class="mt-10 space-y-4">
                 <p class="eyebrow eyebrow-rule">{{ $product->category->name }}</p>
-                <h1 id="titre-produit" class="display-title text-3xl leading-tight sm:text-4xl">{{ $product->name }}</h1>
-                <p @class(['text-xl', 'text-muted italic dark:text-neutral-400' => $product->isPriceOnRequest()])>{{ $product->formattedPrice() }}</p>
-                <p class="flex items-center gap-4 text-[0.68rem] tracking-[0.2em] text-muted uppercase dark:text-neutral-400">
+                <h1 id="titre-produit" class="display-title display-md">{{ $product->name }}</h1>
+                <p @class(['price text-xl', 'text-muted italic dark:text-neutral-400' => $product->isPriceOnRequest()])>{{ $product->formattedPrice() }}</p>
+                <p class="flex items-center gap-4 caps text-muted dark:text-neutral-400">
                     <span>Réf. {{ $product->reference }}</span>
                     <span class="flex items-center gap-2">
                         <span @class(['size-1.5 rounded-full', 'bg-emerald-600' => $product->isAvailable(), 'bg-neutral-400' => ! $product->isAvailable()]) aria-hidden="true"></span>
@@ -166,18 +166,18 @@
             <div class="mt-12 divide-y divide-neutral-200 border-y border-neutral-200 dark:divide-neutral-800 dark:border-neutral-800">
                 @if ($product->description)
                     <details class="group" open>
-                        <summary class="flex cursor-pointer list-none items-center justify-between py-5 text-[0.7rem] font-medium tracking-[0.22em] uppercase [&::-webkit-details-marker]:hidden">
+                        <summary class="flex cursor-pointer list-none items-center justify-between py-5 caps font-medium [&::-webkit-details-marker]:hidden">
                             Description
-                            <span class="text-lg font-light transition duration-500 group-open:rotate-45" aria-hidden="true">+</span>
+                            <span class="text-lg transition duration-500 group-open:rotate-45" aria-hidden="true">+</span>
                         </summary>
                         <div class="pb-6 leading-relaxed whitespace-pre-line text-neutral-700 dark:text-neutral-300">@fr($product->description)</div>
                     </details>
                 @endif
                 @if ($deliveryText)
                     <details class="group">
-                        <summary class="flex cursor-pointer list-none items-center justify-between py-5 text-[0.7rem] font-medium tracking-[0.22em] uppercase [&::-webkit-details-marker]:hidden">
+                        <summary class="flex cursor-pointer list-none items-center justify-between py-5 caps font-medium [&::-webkit-details-marker]:hidden">
                             Livraison
-                            <span class="text-lg font-light transition duration-500 group-open:rotate-45" aria-hidden="true">+</span>
+                            <span class="text-lg transition duration-500 group-open:rotate-45" aria-hidden="true">+</span>
                         </summary>
                         <div class="space-y-3 pb-6 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
                             <p class="whitespace-pre-line">@fr($deliveryText)</p>
@@ -193,7 +193,7 @@
         <section class="mx-auto max-w-[90rem] px-6 py-24 sm:px-8 sm:py-32" aria-labelledby="titre-similaires">
             <div class="flex flex-col items-center gap-4 text-center" data-reveal>
                 <p class="eyebrow">{{ $related->contains(fn ($item) => $item->category_id === $product->category_id) ? 'Dans la même collection' : 'À découvrir' }}</p>
-                <h2 id="titre-similaires" class="display-title text-3xl">Vous aimerez aussi</h2>
+                <h2 id="titre-similaires" class="display-title display-md">Vous aimerez aussi</h2>
             </div>
             <div class="mt-12 grid grid-cols-2 gap-x-4 gap-y-14 sm:gap-x-6 lg:grid-cols-4">
                 @foreach ($related as $item)
@@ -210,7 +210,7 @@
         <div class="flex items-center gap-4">
             <div class="min-w-0 flex-1">
                 <p class="truncate font-display text-sm font-semibold tracking-[0.03em]">{{ $product->name }}</p>
-                <p class="text-xs text-muted dark:text-neutral-400">{{ $product->formattedPrice() }}</p>
+                <p class="price text-xs text-muted dark:text-neutral-400">{{ $product->formattedPrice() }}</p>
             </div>
             <button type="submit" form="commande" class="btn-solid shrink-0 px-5 py-3.5">
                 <x-site.whatsapp-icon class="size-4" />
@@ -229,7 +229,7 @@
                     </figure>
                 @endforeach
             </div>
-            <p class="fixed bottom-6 left-1/2 -translate-x-1/2 text-[0.68rem] tracking-[0.25em]" aria-hidden="true">
+            <p class="fixed bottom-6 left-1/2 -translate-x-1/2 caps" aria-hidden="true">
                 <span data-zoom-counter>1</span> / {{ $images->count() }}
             </p>
             <form method="dialog" class="fixed top-4 right-4">
