@@ -80,7 +80,7 @@
         {{ $slot }}
     </main>
 
-    <x-site.footer :shop="$shop" :phones="$phones" />
+    <x-site.footer :shop="$shop" :phones="$phones" :whatsapp-url="$whatsappUrl" />
 
     @if ($whatsappUrl)
         <x-site.whatsapp-button />

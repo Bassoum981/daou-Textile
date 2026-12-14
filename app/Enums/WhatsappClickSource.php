@@ -10,6 +10,7 @@ enum WhatsappClickSource: string implements HasLabel
     case ProductCard = 'product_card';
     case FloatingButton = 'floating_button';
     case HomePage = 'home_page';
+    case Footer = 'footer';
 
     public function getLabel(): string
     {
@@ -18,6 +19,7 @@ enum WhatsappClickSource: string implements HasLabel
             self::ProductCard => 'Carte produit (catalogue)',
             self::FloatingButton => 'Bouton flottant',
             self::HomePage => 'Accueil',
+            self::Footer => 'Pied de page',
         };
     }
 }

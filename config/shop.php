@@ -18,4 +18,19 @@ return [
         'password' => env('ADMIN_PASSWORD'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Crédit du site (pied de page)
+    |--------------------------------------------------------------------------
+    |
+    | Signature discrète du créateur du site, liée à son portfolio.
+    | SITE_CREDIT_URL vide dans le .env : le nom s'affiche sans lien.
+    |
+    */
+
+    'credit' => [
+        'name' => env('SITE_CREDIT_NAME', 'Ibrahim Bassoum'),
+        'url' => env('SITE_CREDIT_URL', 'https://ibassoum.dev'),
+    ],
+
 ];

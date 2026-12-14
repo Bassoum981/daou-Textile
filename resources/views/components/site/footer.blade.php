@@ -1,56 +1,71 @@
-@props(['shop' => [], 'phones' => []])
+@props(['shop' => [], 'phones' => [], 'whatsappUrl' => null])
 
 @php
     $socials = array_filter((array) ($shop['social_links'] ?? []));
     $socialLabels = ['tiktok' => 'TikTok', 'facebook' => 'Facebook', 'instagram' => 'Instagram'];
+    $creditName = config('shop.credit.name');
+    $creditUrl = config('shop.credit.url');
 @endphp
 
+{{-- Pied de page compact : signature, contacts sur une ligne, adresse, puis mentions et crédit. La navigation reste dans l'en-tête. --}}
 <footer class="bg-ink text-neutral-400">
-    <div class="mx-auto max-w-[90rem] px-6 pt-20 pb-28 sm:px-8 sm:pb-16">
-        <div class="flex flex-col items-center gap-6 text-center" data-reveal>
-            <img src="{{ asset('images/logo/daou-logo-vertical-negatif.svg') }}" alt="Daou Textile" class="h-28 w-auto" width="200" height="200" loading="lazy">
-            <p class="display-title display-sm max-w-md text-white">La meilleure qualité est au rendez-vous</p>
-            <span class="h-px w-10 bg-brand" aria-hidden="true"></span>
+    <div class="mx-auto flex max-w-[90rem] flex-col items-center gap-10 px-6 pt-16 pb-28 text-center sm:px-8 sm:pt-20 sm:pb-12">
+        <div class="flex flex-col items-center gap-5" data-reveal>
+            <img src="{{ asset('images/logo/daou-logo-vertical-negatif.svg') }}" alt="Daou Textile" class="h-20 w-auto sm:h-24" width="200" height="200" loading="lazy">
+            <p class="display-title display-sm text-white">La meilleure qualité est au rendez-vous</p>
         </div>
 
-        <div class="mt-16 grid gap-12 border-t border-neutral-800 pt-12 text-sm sm:grid-cols-3">
-            <div class="space-y-3">
-                <h2 class="eyebrow text-neutral-400">La boutique</h2>
-                @if (! empty($shop['address']))
-                    <p class="leading-relaxed">@fr($shop['address'])</p>
+        <div class="flex flex-col items-center gap-6" data-reveal style="--reveal-delay: 120ms">
+            <ul class="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 text-sm">
+                @if ($whatsappUrl)
+                    <li>
+                        <a href="{{ route('whatsapp.order', ['source' => 'footer']) }}" rel="nofollow" class="flex items-center gap-2 text-white transition hover:text-brand">
+                            <x-site.whatsapp-icon class="size-4" /> WhatsApp
+                        </a>
+                    </li>
                 @endif
-                @if (! empty($shop['opening_hours']))
-                    <p class="whitespace-pre-line">@fr($shop['opening_hours'])</p>
-                @endif
-            </div>
-
-            <div class="space-y-3">
-                <h2 class="eyebrow text-neutral-400">Nous joindre</h2>
                 @foreach ($phones as $phone)
-                    <a href="tel:{{ \App\Support\PhoneNumber::normalize($phone) }}" class="block transition hover:text-white">{{ $phone }}</a>
+                    <li>
+                        <a href="tel:{{ \App\Support\PhoneNumber::normalize($phone) }}" class="flex items-center gap-2 tabular-nums transition hover:text-white">
+                            <x-heroicon-o-phone class="size-4 text-brand" aria-hidden="true" /> {{ $phone }}
+                        </a>
+                    </li>
                 @endforeach
-                @if (! empty($shop['email']))
-                    <a href="mailto:{{ $shop['email'] }}" class="block transition hover:text-white">{{ $shop['email'] }}</a>
-                @endif
-                <ul class="flex flex-wrap gap-x-6 gap-y-2 pt-2">
+            </ul>
+
+            @if (! empty($shop['address']))
+                <p class="max-w-md text-sm leading-relaxed">
+                    <x-heroicon-o-map-pin class="mr-1 inline size-4 -translate-y-px align-middle text-brand" aria-hidden="true" />@fr($shop['address'])
+                </p>
+            @endif
+
+            @if ($socials)
+                <ul class="flex items-center gap-3" aria-label="Réseaux sociaux">
                     @foreach ($socials as $network => $url)
-                        <li><a href="{{ $url }}" target="_blank" rel="noopener" class="transition hover:text-white">{{ $socialLabels[$network] ?? ucfirst($network) }}</a></li>
+                        <li>
+                            <a href="{{ $url }}" target="_blank" rel="noopener" class="flex size-10 items-center justify-center rounded-full border border-neutral-700 transition duration-500 hover:border-brand hover:text-white" aria-label="{{ $socialLabels[$network] ?? ucfirst($network) }}">
+                                <x-site.social-icon :network="$network" class="size-4" />
+                            </a>
+                        </li>
                     @endforeach
                 </ul>
-            </div>
-
-            <nav class="space-y-3" aria-label="Liens du pied de page">
-                <h2 class="eyebrow text-neutral-400">Navigation</h2>
-                <div class="flex flex-col gap-2">
-                    <x-site.nav-links class="w-fit transition hover:text-white" active-class="text-white" />
-                </div>
-            </nav>
+            @endif
         </div>
 
-        <div class="mt-16 flex flex-col gap-2 border-t border-neutral-800 pt-6 caps text-neutral-400 sm:flex-row sm:justify-between">
-            <p>© {{ now()->year }} Daou Textile · Bamako, Mali</p>
+        <div class="flex w-full flex-col items-center gap-3 border-t border-neutral-800 pt-6 caps-sm text-neutral-500 sm:flex-row sm:justify-between">
+            <p>© {{ now()->year }} Daou Textile · Bamako</p>
             @if (Route::has('legal'))
                 <a href="{{ route('legal') }}" class="transition hover:text-white">Mentions légales</a>
+            @endif
+            @if ($creditName)
+                <p>
+                    Site réalisé par
+                    @if ($creditUrl)
+                        <a href="{{ $creditUrl }}" target="_blank" rel="noopener" class="text-neutral-300 underline decoration-neutral-600 underline-offset-4 transition hover:text-white hover:decoration-brand">{{ $creditName }}</a>
+                    @else
+                        <span class="text-neutral-300">{{ $creditName }}</span>
+                    @endif
+                </p>
             @endif
         </div>
     </div>
