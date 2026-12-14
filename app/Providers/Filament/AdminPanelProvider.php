@@ -3,18 +3,19 @@
 namespace App\Providers\Filament;
 
 use App\Http\Middleware\NoIndex;
+use Filament\Actions\Action;
 use Filament\Auth\Pages\Login;
-use Illuminate\Contracts\View\View;
 use Filament\FontProviders\LocalFontProvider;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
-use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\Support\Icons\Heroicon;
 use Filament\View\PanelsRenderHook;
+use Illuminate\Contracts\View\View;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -50,12 +51,18 @@ class AdminPanelProvider extends PanelProvider
             ->renderHook(PanelsRenderHook::SIMPLE_LAYOUT_START, fn (): View => view('filament.login-backdrop'), scopes: Login::class)
             ->darkMode()
             ->unsavedChangesAlerts()
+            // Navigation sans rechargement complet : plus rapide sur le réseau mobile du vendeur.
+            ->spa()
+            ->userMenuItems([
+                Action::make('site')
+                    ->label('Voir le site')
+                    ->icon(Heroicon::OutlinedArrowTopRightOnSquare)
+                    ->url(fn (): string => route('home'), shouldOpenInNewTab: true),
+            ])
             ->navigationGroups(['Catalogue', 'Boutique'])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
-            ->pages([
-                Dashboard::class,
-            ])
+            // Tableau de bord : App\Filament\Pages\Dashboard (découvert ci-dessus).
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([])
             ->middleware([NoIndex::class], isPersistent: true)

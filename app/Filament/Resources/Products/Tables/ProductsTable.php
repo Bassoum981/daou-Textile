@@ -10,6 +10,7 @@ use Filament\Actions\BulkAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\EditAction;
 use Filament\Support\Enums\FontWeight;
+use Filament\Support\Enums\TextSize;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\Layout\Split;
 use Filament\Tables\Columns\Layout\Stack;
@@ -67,6 +68,22 @@ class ProductsTable
                             ->badge()
                             ->color('warning'),
                     ]),
+                    // Statistiques (B06) : triables depuis le menu de tri de la liste.
+                    Stack::make([
+                        TextColumn::make('views_count')
+                            ->label('Vues')
+                            ->formatStateUsing(fn (int $state): string => trans_choice(':count vue|:count vues', $state))
+                            ->color('gray')
+                            ->size(TextSize::ExtraSmall)
+                            ->sortable(),
+                        TextColumn::make('whatsapp_clicks_count')
+                            ->label('Clics WhatsApp')
+                            ->counts('whatsappClicks')
+                            ->formatStateUsing(fn (int $state): string => trans_choice(':count clic WhatsApp|:count clics WhatsApp', $state))
+                            ->color('gray')
+                            ->size(TextSize::ExtraSmall)
+                            ->sortable(),
+                    ])->visibleFrom('md'),
                 ])->from('md'),
             ])
             ->filters([
