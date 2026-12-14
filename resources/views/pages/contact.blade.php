@@ -14,11 +14,13 @@
                 <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                     @if ($whatsappUrl)
                         <a href="{{ route('whatsapp.order', ['source' => 'home_page']) }}" rel="nofollow" class="btn-solid">
-                            <x-heroicon-o-chat-bubble-oval-left class="size-5" aria-hidden="true" /> WhatsApp
+                            <x-site.whatsapp-icon class="size-5" /> Écrire sur WhatsApp
                         </a>
                     @endif
                     @foreach ($phones as $phone)
-                        <a href="tel:{{ \App\Support\PhoneNumber::normalize($phone) }}" class="btn-outline">{{ $phone }}</a>
+                        <a href="tel:{{ \App\Support\PhoneNumber::normalize($phone) }}" class="btn-outline">
+                            <x-heroicon-o-phone class="size-4 text-brand" aria-hidden="true" /> {{ $phone }}
+                        </a>
                     @endforeach
                 </div>
                 @if (! empty($shop['email']))
@@ -32,7 +34,13 @@
                     <address class="font-display text-xl leading-relaxed not-italic">@fr($address)</address>
                 @endif
                 @if (! empty($shop['opening_hours']))
-                    <p class="text-sm whitespace-pre-line text-muted dark:text-neutral-400">@fr($shop['opening_hours'])</p>
+                    <div class="flex gap-4 border-l-2 border-brand bg-mist px-5 py-4 dark:bg-neutral-900">
+                        <x-heroicon-o-clock class="mt-0.5 size-5 shrink-0 text-brand" aria-hidden="true" />
+                        <div>
+                            <p class="field-label">Horaires d'ouverture</p>
+                            <p class="mt-1.5 text-sm leading-relaxed whitespace-pre-line text-neutral-700 dark:text-neutral-300">@fr($shop['opening_hours'])</p>
+                        </div>
+                    </div>
                 @endif
                 <x-click-to-load
                     :src="'https://maps.google.com/maps?q='.$mapQuery.'&z=16&output=embed'"
