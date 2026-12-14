@@ -160,11 +160,11 @@ new class extends Component {
 
     {{-- Grille --}}
     <h2 class="sr-only">Pièces de la collection</h2>
-    <div class="mt-10 transition-opacity duration-500" wire:loading.class="opacity-40">
+    <div class="mt-10 transition duration-500 ease-(--ease-luxe)" wire:loading.class="pointer-events-none opacity-40 blur-[1px]">
         @if ($this->products->isNotEmpty())
             <div class="grid grid-cols-2 gap-x-4 gap-y-14 sm:gap-x-6 lg:grid-cols-3 xl:grid-cols-4">
                 @foreach ($this->products as $product)
-                    <div wire:key="product-{{ $product->id }}" class="flex">
+                    <div wire:key="product-{{ $product->id }}" class="card-in flex" style="--card-index: {{ $loop->index % 8 }}">
                         <x-product-card :product="$product" :eager="$loop->index < 2" />
                     </div>
                 @endforeach

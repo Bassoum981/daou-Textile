@@ -33,6 +33,12 @@
             <p class="hero-rise caps-sm [--caps-tracking:0.3em] text-white/55 sm:text-xs" style="--hero-delay: 2100ms">Grand Marché · Bamako</p>
             <a href="{{ route('catalogue.index') }}" class="hero-rise btn-light mt-4" style="--hero-delay: 2500ms">Découvrir les collections</a>
         </div>
+
+        {{-- Invitation à défiler : un filet qui s'écoule, effacé dès le premier défilement --}}
+        <div class="hero-scroll pointer-events-none absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3 sm:bottom-10 [@media(max-height:640px)]:hidden" aria-hidden="true">
+            <span class="caps-sm [--caps-tracking:0.3em] text-white/50">Défiler</span>
+            <span class="hero-scroll-line relative block h-10 w-px overflow-hidden bg-white/20 sm:h-14"></span>
+        </div>
     </section>
 
     {{-- Manifeste --}}

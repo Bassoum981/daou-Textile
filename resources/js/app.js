@@ -156,7 +156,12 @@ document.addEventListener('click', (event) => {
 const overlayHeader = document.querySelector('.site-header[data-overlay]');
 
 if (overlayHeader) {
-    const update = () => overlayHeader.classList.toggle('is-scrolled', window.scrollY > 24);
+    const update = () => {
+        const scrolled = window.scrollY > 24;
+        overlayHeader.classList.toggle('is-scrolled', scrolled);
+        // Efface l'invitation « Défiler » de la couverture.
+        document.documentElement.classList.toggle('has-scrolled', scrolled);
+    };
     update();
     window.addEventListener('scroll', update, { passive: true });
 }
@@ -214,3 +219,71 @@ const activeTab = tabs?.querySelector('[aria-current]');
 if (tabs && activeTab && tabs.scrollWidth > tabs.clientWidth) {
     tabs.scrollLeft = activeTab.offsetLeft - (tabs.clientWidth - activeTab.offsetWidth) / 2;
 }
+
+/**
+ * Transition de photo entre pages (View Transitions, navigateurs compatibles) : la photo de la carte
+ * cliquée devient la première photo de la fiche produit, et inversement au retour.
+ * Le nom « produit-photo » doit être unique sur la page : il n'est posé qu'au moment de la navigation.
+ */
+const PHOTO_TRANSITION = 'produit-photo';
+let clickedCard = null;
+
+const clearPhotoNames = () => {
+    document.querySelectorAll('[data-vt-card-photo], [data-vt-product-photo]').forEach((photo) => {
+        photo.style.viewTransitionName = '';
+    });
+};
+
+const cardPhotoFor = (url) => {
+    const path = new URL(url, window.location.href).pathname;
+
+    return [...document.querySelectorAll('[data-product-card]')]
+        .find((card) => card.querySelector('a[href]') && new URL(card.querySelector('a[href]').href).pathname === path)
+        ?.querySelector('[data-vt-card-photo]');
+};
+
+document.addEventListener('click', (event) => {
+    clickedCard = event.target.closest('[data-product-card]');
+});
+
+// Page quittée : nomme la photo de départ (carte cliquée, ou photo principale de la fiche).
+window.addEventListener('pageswap', (event) => {
+    if (!event.viewTransition || !event.activation?.entry?.url) {
+        return;
+    }
+
+    clearPhotoNames();
+    const target = new URL(event.activation.entry.url).pathname;
+    const cardLink = clickedCard?.querySelector('a[href]');
+    const cardPhoto = cardLink && new URL(cardLink.href).pathname === target ? clickedCard.querySelector('[data-vt-card-photo]') : null;
+    const productPhoto = document.querySelector('[data-vt-product-photo]');
+
+    if (cardPhoto) {
+        cardPhoto.style.viewTransitionName = PHOTO_TRANSITION;
+    } else if (productPhoto && event.activation.navigationType === 'traverse') {
+        // Retour arrière depuis une fiche : la photo regagne sa carte.
+        productPhoto.style.viewTransitionName = PHOTO_TRANSITION;
+    }
+});
+
+// Page d'arrivée : nomme la photo correspondante le temps de la transition.
+window.addEventListener('pagereveal', (event) => {
+    if (!event.viewTransition || !window.navigation?.activation?.from?.url) {
+        return;
+    }
+
+    const productPhoto = document.querySelector('[data-vt-product-photo]');
+    const arrivalPhoto = productPhoto ?? cardPhotoFor(window.navigation.activation.from.url);
+
+    if (arrivalPhoto) {
+        arrivalPhoto.style.viewTransitionName = PHOTO_TRANSITION;
+        event.viewTransition.finished.finally(clearPhotoNames);
+    }
+});
+
+// Retour depuis le cache du navigateur : aucun nom ne doit rester posé.
+window.addEventListener('pageshow', (event) => {
+    if (event.persisted) {
+        clearPhotoNames();
+    }
+});

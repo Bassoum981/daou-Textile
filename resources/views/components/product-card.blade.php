@@ -7,9 +7,9 @@
     $hoverMedia = $product->getMedia(\App\Models\Product::IMAGES_COLLECTION)->get(1);
 @endphp
 
-<article class="group relative flex w-full flex-col">
+<article class="group relative flex w-full flex-col transition-transform duration-300 ease-(--ease-luxe) active:scale-[0.985]" data-product-card>
     <a href="{{ $url }}" class="relative block overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand" tabindex="-1" aria-hidden="true">
-        <x-product-image :media="$product->coverImage()" :alt="$product->name" :eager="$eager" />
+        <x-product-image :media="$product->coverImage()" :alt="$product->name" :eager="$eager" data-vt-card-photo />
 
         @if ($hoverMedia)
             <x-product-image :media="$hoverMedia" alt="" class="!absolute inset-0 hidden opacity-0 transition-opacity duration-700 ease-(--ease-luxe) group-hover:opacity-100 [@media(hover:hover)]:block" />

@@ -55,7 +55,7 @@
                                 data-zoom-index="{{ $loop->index }}"
                                 aria-label="Agrandir la photo {{ $loop->iteration }}"
                             >
-                                <x-product-image :media="$media" :alt="$product->name.' — photo '.$loop->iteration" sizes="(min-width: 1024px) 55vw, 100vw" :eager="$loop->first" />
+                                <x-product-image :media="$media" :alt="$product->name.' — photo '.$loop->iteration" sizes="(min-width: 1024px) 55vw, 100vw" :eager="$loop->first" :data-vt-product-photo="$loop->first" />
                             </button>
                         @endforeach
                     </div>

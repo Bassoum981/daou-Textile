@@ -10,10 +10,8 @@
     <div class="mx-auto flex h-16 max-w-[90rem] items-center justify-between gap-6 px-4 sm:h-20 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr]">
         {{-- Gauche : logo (signature, non cliquable : le retour à l'accueil passe par le lien « Accueil ») --}}
         <div class="flex items-center">
+            {{-- En mode superposé (accueil, 404), le grand monogramme est déjà au centre : celui-ci n'apparaît qu'au défilement. --}}
             <span class="logo-default"><x-site.logo variant="monogramme" height="h-10 sm:h-12" /></span>
-            @if ($overlay)
-                <img src="{{ asset('images/logo/daou-monogramme-negatif.svg') }}" alt="Daou Textile" class="logo-overlay hidden h-10 w-auto sm:h-12" width="200" height="200">
-            @endif
         </div>
 
         {{-- Centre : navigation desktop --}}

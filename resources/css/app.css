@@ -91,7 +91,7 @@
 
 /* Base commune des boutons : déclarée en @utility pour pouvoir l'appliquer aux variantes. */
 @utility btn {
-    @apply inline-flex items-center justify-center gap-3 px-8 py-4 caps font-semibold transition duration-500 ease-(--ease-luxe) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand;
+    @apply inline-flex items-center justify-center gap-3 px-8 py-4 caps font-semibold transition active:scale-[0.98] active:duration-100 duration-500 ease-(--ease-luxe) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand;
 }
 
 @layer components {
@@ -233,12 +233,11 @@
     border-color: transparent;
     color: #fff;
 
+    /* Le grand monogramme de la couverture suffit : celui de l'en-tête attend le premier défilement. */
     & .logo-default {
-        display: none;
-    }
-
-    & .logo-overlay {
-        display: block;
+        opacity: 0;
+        transform: translateY(-0.5rem);
+        pointer-events: none;
     }
 
     & nav a {
@@ -350,5 +349,145 @@ html:has(.mobile-menu[open]) {
     .price,
     [data-price] {
         font-variant-numeric: tabular-nums lining-nums;
+    }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Finitions animées. Tout est coupé pour les visiteurs qui demandent moins d'animations.
+ * --------------------------------------------------------------------------------------------- */
+
+.site-header .logo-default {
+    transition:
+        opacity 0.7s var(--ease-luxe),
+        transform 0.7s var(--ease-luxe);
+}
+
+/* Invitation à défiler (couverture de l'accueil) : effacée dès qu'on quitte le haut de page. */
+.hero-scroll {
+    transition: opacity 0.6s var(--ease-luxe);
+}
+
+.has-scrolled .hero-scroll {
+    opacity: 0;
+}
+
+.hero-scroll-line::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 40%;
+    background: #fff;
+    transform: translateY(-100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Transitions entre pages (navigateurs compatibles) : fondu court ; l'en-tête et le bouton WhatsApp restent en place. */
+    @view-transition {
+        navigation: auto;
+    }
+
+    ::view-transition-old(root) {
+        animation: 0.28s var(--ease-luxe) both page-out;
+    }
+
+    ::view-transition-new(root) {
+        animation: 0.5s var(--ease-luxe) both page-in;
+    }
+
+    .site-header {
+        view-transition-name: site-header;
+    }
+
+    .floating-whatsapp {
+        view-transition-name: floating-whatsapp;
+    }
+
+    /* Photo du tissu : de la carte cliquée à la première photo de la fiche (nom posé par resources/js/app.js). */
+    ::view-transition-group(produit-photo) {
+        animation-duration: 0.55s;
+        animation-timing-function: var(--ease-luxe);
+    }
+
+    ::view-transition-old(produit-photo),
+    ::view-transition-new(produit-photo) {
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .hero-scroll {
+        animation: hero-rise 1.2s var(--ease-luxe) 3.2s both;
+    }
+
+    .hero-scroll-line::after {
+        animation: scroll-line 2.4s var(--ease-luxe) 3.6s infinite;
+    }
+
+    /* Catalogue : les cartes arrivent en cascade, y compris les nouvelles après un filtre. */
+    .card-in {
+        animation: card-in 0.8s var(--ease-luxe) both;
+        animation-delay: calc(var(--card-index, 0) * 70ms);
+    }
+
+    /* Bouton WhatsApp : entrée discrète, puis une seule invitation (deux ondes rouges) au bout de quelques secondes. */
+    .floating-whatsapp {
+        animation: whatsapp-in 0.8s var(--ease-luxe) 1.2s backwards;
+    }
+
+    .floating-whatsapp::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        animation: whatsapp-pulse 1.8s ease-out 7s 2 both;
+    }
+}
+
+@keyframes page-out {
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes page-in {
+    from {
+        opacity: 0;
+        transform: translateY(0.75rem);
+    }
+}
+
+@keyframes scroll-line {
+    0% {
+        transform: translateY(-100%);
+    }
+
+    60%,
+    100% {
+        transform: translateY(260%);
+    }
+}
+
+@keyframes card-in {
+    from {
+        opacity: 0;
+        transform: translateY(1.25rem);
+    }
+}
+
+@keyframes whatsapp-in {
+    from {
+        opacity: 0;
+        transform: translateY(1rem) scale(0.85);
+    }
+}
+
+@keyframes whatsapp-pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgb(238 51 56 / 0.55);
+    }
+
+    100% {
+        box-shadow: 0 0 0 1.1rem rgb(238 51 56 / 0);
     }
 }
