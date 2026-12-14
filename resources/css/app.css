@@ -1,0 +1,301 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+/*
+ * Charte Daou Textile (assets/Daou-Textile-Logo-Kit/README.md)
+ * Rouge Daou #EE3338 · Noir Daou #111111 · Blanc · Cinzel (titres) · Inter (textes).
+ * Le rouge est un accent : l'interface reste noir / blanc / gris pour laisser la couleur aux tissus.
+ */
+@theme {
+    --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    --font-display: var(--font-cinzel), 'Trajan Pro', Georgia, serif;
+
+    --color-brand: #ee3338;
+    /* Rouge assombri : texte rouge sur blanc et boutons à texte blanc (contraste AA ≥ 4,5:1). */
+    --color-brand-dark: #c9252a;
+    --color-ink: #111111;
+    --color-paper: #ffffff;
+    --color-mist: #f4f4f4;
+    --color-muted: #6b6b6b;
+}
+
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+/*
+ * Langage « maison » : beaucoup d'espace, angles droits, filets fins, capitales espacées,
+ * mouvements lents et discrets. Le rouge n'apparaît qu'en petites touches (filets, survols).
+ */
+@theme {
+    --ease-luxe: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --tracking-luxe: 0.28em;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    ::selection {
+        background: var(--color-ink);
+        color: #fff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        ::selection {
+            background: #fff;
+            color: var(--color-ink);
+        }
+    }
+}
+
+/* Base commune des boutons : déclarée en @utility pour pouvoir l'appliquer aux variantes. */
+@utility btn {
+    @apply inline-flex items-center justify-center gap-3 px-8 py-4 text-[0.72rem] font-semibold tracking-[0.22em] uppercase transition duration-500 ease-(--ease-luxe) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand;
+}
+
+@layer components {
+    /* Surtitre : petites capitales très espacées, précédées d'un filet rouge. */
+    .eyebrow {
+        @apply inline-flex items-center gap-3 text-[0.68rem] font-medium tracking-(--tracking-luxe) text-muted uppercase dark:text-neutral-400;
+    }
+
+    .eyebrow-rule::before {
+        content: '';
+        @apply h-px w-8 bg-brand;
+    }
+
+    .display-title {
+        @apply font-display font-semibold tracking-[0.04em] text-balance;
+    }
+
+    .btn-solid {
+        @apply btn bg-ink text-white hover:bg-neutral-800 dark:bg-white dark:text-ink dark:hover:bg-neutral-200;
+    }
+
+    .btn-outline {
+        @apply btn border border-ink text-ink hover:bg-ink hover:text-white dark:border-white dark:text-white dark:hover:bg-white dark:hover:text-ink;
+    }
+
+    .btn-light {
+        @apply btn border border-white/70 text-white hover:bg-white hover:text-ink;
+    }
+
+    /* Lien souligné qui se dessine au survol. */
+    .link-luxe {
+        @apply relative inline-flex items-center gap-2 pb-1 text-[0.72rem] font-semibold tracking-[0.22em] uppercase;
+        background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat;
+        transition: background-size 0.6s var(--ease-luxe);
+    }
+
+    .link-luxe:hover {
+        background-size: 35% 1px;
+        background-image: linear-gradient(var(--color-brand), var(--color-brand));
+    }
+
+    /* Champs : simple filet inférieur. */
+    .field {
+        @apply w-full rounded-none border-0 border-b border-neutral-300 bg-transparent px-0 py-3 text-base text-ink placeholder:text-neutral-400 focus:border-ink focus:ring-0 focus:outline-none dark:border-neutral-700 dark:text-white dark:focus:border-white;
+    }
+
+    .field-label {
+        @apply text-[0.68rem] font-medium tracking-[0.2em] text-muted uppercase dark:text-neutral-400;
+    }
+
+    /* Photo : zoom très lent au survol du parent .group. */
+    .photo-zoom {
+        @apply transition-transform duration-[2400ms] ease-(--ease-luxe) group-hover:scale-[1.035];
+    }
+}
+
+/* Apparition lente au défilement (resources/js/app.js). Sans JavaScript, tout reste visible. */
+@media (prefers-reduced-motion: no-preference) {
+    .js [data-reveal] {
+        opacity: 0;
+        transform: translateY(1.75rem);
+        transition:
+            opacity 1.2s var(--ease-luxe),
+            transform 1.2s var(--ease-luxe);
+        transition-delay: var(--reveal-delay, 0ms);
+    }
+
+    .js [data-reveal].is-visible {
+        opacity: 1;
+        transform: none;
+    }
+
+    /* Couverture : zoom arrière marqué à l'arrivée, puis lente « respiration » du fond. */
+    .hero-image {
+        animation:
+            hero-settle 4.5s var(--ease-luxe) both,
+            hero-breathe 24s ease-in-out 4.5s infinite alternate;
+    }
+
+    @keyframes hero-settle {
+        from {
+            transform: scale(1.22);
+            opacity: 0;
+            filter: blur(6px);
+        }
+    }
+
+    @keyframes hero-breathe {
+        to {
+            transform: scale(1.08) translate3d(-1%, -1%, 0);
+        }
+    }
+
+    /* Éléments de la couverture : apparition l'un après l'autre (--hero-delay). */
+    .hero-rise {
+        animation: hero-rise 1.6s var(--ease-luxe) var(--hero-delay, 0ms) both;
+    }
+
+    .hero-logo {
+        animation: hero-logo 2s var(--ease-luxe) var(--hero-delay, 0ms) both;
+    }
+
+    .hero-title {
+        animation: hero-title 2.2s var(--ease-luxe) var(--hero-delay, 0ms) both;
+    }
+
+    @keyframes hero-rise {
+        from {
+            opacity: 0;
+            transform: translateY(1.75rem);
+        }
+    }
+
+    @keyframes hero-logo {
+        from {
+            opacity: 0;
+            transform: scale(0.82);
+        }
+    }
+
+    @keyframes hero-title {
+        from {
+            opacity: 0;
+            letter-spacing: 0.45em;
+        }
+    }
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+/*
+ * En-tête superposé à la photo d'accueil (JavaScript requis ; sans lui l'en-tête reste blanc).
+ * .is-scrolled est posé par resources/js/app.js dès qu'on quitte le haut de page.
+ */
+.js .site-header[data-overlay]:not(.is-scrolled):not(:has(details[open])) {
+    background-color: transparent;
+    border-color: transparent;
+    color: #fff;
+
+    & .logo-default {
+        display: none;
+    }
+
+    & .logo-overlay {
+        display: block;
+    }
+
+    & nav a {
+        color: rgb(255 255 255 / 0.85);
+    }
+
+    & nav a:hover,
+    & nav a[aria-current] {
+        color: #fff !important;
+    }
+}
+
+/* Menu mobile ouvert : la page ne défile plus derrière ; le panneau apparaît en fondu. */
+html:has(.mobile-menu[open]) {
+    overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .mobile-menu[open] .mobile-menu-panel {
+        animation: menu-in 0.45s var(--ease-luxe) both;
+    }
+
+    .mobile-menu[open] .mobile-menu-panel nav li {
+        animation: menu-item-in 0.6s var(--ease-luxe) both;
+    }
+
+    .mobile-menu[open] .mobile-menu-panel nav li:nth-child(1) {
+        animation-delay: 110ms;
+    }
+
+    .mobile-menu[open] .mobile-menu-panel nav li:nth-child(2) {
+        animation-delay: 160ms;
+    }
+
+    .mobile-menu[open] .mobile-menu-panel nav li:nth-child(3) {
+        animation-delay: 210ms;
+    }
+
+    .mobile-menu[open] .mobile-menu-panel nav li:nth-child(4) {
+        animation-delay: 260ms;
+    }
+
+    .mobile-menu[open] .mobile-menu-panel nav li:nth-child(5) {
+        animation-delay: 310ms;
+    }
+
+    .mobile-menu[open] .mobile-menu-panel nav li:nth-child(6) {
+        animation-delay: 360ms;
+    }
+
+    .mobile-menu[open] .mobile-menu-panel nav li:nth-child(7) {
+        animation-delay: 410ms;
+    }
+}
+
+@keyframes menu-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes menu-item-in {
+    from {
+        opacity: 0;
+        transform: translateY(0.75rem);
+    }
+}
+
+/* Fondu lent entre les pages (navigateurs compatibles) ; l'en-tête reste en place. */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation-duration: 0.45s;
+        animation-timing-function: var(--ease-luxe);
+    }
+
+    .site-header {
+        view-transition-name: site-header;
+    }
+}
+
+/* Paragraphes : pas de mot orphelin en fin de bloc ; césure automatique sur petit écran (jamais dans les titres). */
+@layer base {
+    p,
+    li,
+    dd {
+        text-wrap: pretty;
+    }
+
+    @media (max-width: 639px) {
+        p:not(.display-title, .eyebrow) {
+            hyphens: auto;
+        }
+    }
+}

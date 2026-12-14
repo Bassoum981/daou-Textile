@@ -1,0 +1,41 @@
+/* Daou Textile — tokens de marque */
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&display=swap");
+
+:root {
+  /* Couleurs */
+  --dt-red: #EE3338;        /* Rouge Daou (D du monogramme, accents) */
+  --dt-red-dark: #C9252A;   /* Hover / états actifs */
+  --dt-black: #111111;      /* Noir Daou (T, textes) */
+  --dt-white: #FFFFFF;
+  --dt-grey-100: #F4F4F4;
+  --dt-grey-500: #6B6B6B;
+
+  /* Typographie */
+  --dt-font-display: "Cinzel", "Trajan Pro", Georgia, serif;   /* titres, nom de marque */
+  --dt-font-body: "Inter", system-ui, -apple-system, sans-serif; /* textes courants */
+
+  /* Logo */
+  --dt-logo-header-h: 48px;  /* hauteur du logo dans l'en-tête */
+  --dt-logo-min-h: 32px;     /* ne pas descendre en dessous */
+}
+
+/* Logo d'en-tête */
+.dt-logo {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+.dt-logo img {
+  height: var(--dt-logo-header-h);
+  min-height: var(--dt-logo-min-h);
+  width: auto;
+}
+.dt-logo:focus-visible {
+  outline: 2px solid var(--dt-red);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+@media (max-width: 640px) {
+  :root { --dt-logo-header-h: 40px; }
+}

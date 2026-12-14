@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Filament\Resources\Products\Pages;
+
+use App\Filament\Resources\Products\ProductResource;
+use Filament\Resources\Pages\CreateRecord;
+
+class CreateProduct extends CreateRecord
+{
+    protected static string $resource = ProductResource::class;
+
+    public function getTitle(): string
+    {
+        return 'Nouveau produit';
+    }
+
+    /**
+     * Retour à la liste après création : le vendeur enchaîne les ajouts.
+     */
+    protected function getRedirectUrl(): string
+    {
+        return static::getResource()::getUrl('index');
+    }
+}

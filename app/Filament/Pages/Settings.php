@@ -1,0 +1,198 @@
+<?php
+
+namespace App\Filament\Pages;
+
+use App\Support\PhoneNumber;
+use App\Support\ShopSettings;
+use BackedEnum;
+use Filament\Actions\Action;
+use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Filament\Notifications\Notification;
+use Filament\Pages\Page;
+use Filament\Schemas\Components\Actions;
+use Filament\Schemas\Components\EmbeddedSchema;
+use Filament\Schemas\Components\Form;
+use Filament\Schemas\Components\Section;
+use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
+use UnitEnum;
+
+/**
+ * Paramètres de la boutique (B04) : contacts, WhatsApp, adresse, horaires, réseaux, livraison, La Maison, mentions légales.
+ *
+ * @property-read Schema $form
+ */
+class Settings extends Page
+{
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCog6Tooth;
+
+    protected static string|UnitEnum|null $navigationGroup = 'Boutique';
+
+    protected static ?int $navigationSort = 2;
+
+    protected static ?string $navigationLabel = 'Paramètres';
+
+    protected static ?string $title = 'Paramètres de la boutique';
+
+    protected static ?string $slug = 'parametres';
+
+    /**
+     * @var array<string, mixed>|null
+     */
+    public ?array $data = [];
+
+    public function mount(ShopSettings $settings): void
+    {
+        $values = $settings->all();
+
+        $this->form->fill([
+            ...$values,
+            'phones' => $values['phones'] ?? [],
+            'social_links' => $values['social_links'] ?? [],
+            'delivery_zones' => $values['delivery_zones'] ?? [],
+        ]);
+    }
+
+    public function form(Schema $schema): Schema
+    {
+        return $schema
+            ->statePath('data')
+            ->columns(1)
+            ->components([
+                Section::make('Commandes WhatsApp')
+                    ->schema([
+                        TextInput::make('whatsapp_number')
+                            ->label('Numéro WhatsApp de commande')
+                            ->helperText('Format international, ex. +223 75 09 08 97. Les boutons « Commander » du site ouvriront ce numéro.')
+                            ->tel()
+                            ->required()
+                            ->regex('/^\+?[\d\s.-]{8,20}$/')
+                            ->dehydrateStateUsing(fn (?string $state): ?string => PhoneNumber::normalize($state)),
+                    ]),
+                Section::make('Coordonnées')
+                    ->columns(['default' => 1, 'md' => 2])
+                    ->schema([
+                        Repeater::make('phones')
+                            ->label('Téléphones affichés')
+                            ->simple(
+                                TextInput::make('number')
+                                    ->tel()
+                                    ->required()
+                                    ->regex('/^\+?[\d\s.-]{8,20}$/'),
+                            )
+                            ->addActionLabel('Ajouter un numéro')
+                            ->maxItems(4)
+                            ->reorderable(),
+                        TextInput::make('email')
+                            ->label('E-mail')
+                            ->email()
+                            ->maxLength(150),
+                        Textarea::make('address')
+                            ->label('Adresse')
+                            ->rows(3)
+                            ->maxLength(500)
+                            ->columnSpanFull(),
+                        Textarea::make('opening_hours')
+                            ->label('Horaires d\'ouverture')
+                            ->placeholder("Lundi – Samedi : 8 h – 19 h\nDimanche : fermé")
+                            ->rows(3)
+                            ->maxLength(500)
+                            ->columnSpanFull(),
+                    ]),
+                Section::make('Réseaux sociaux')
+                    ->columns(['default' => 1, 'md' => 3])
+                    ->schema([
+                        TextInput::make('social_links.tiktok')
+                            ->label('TikTok')
+                            ->url()
+                            ->maxLength(255),
+                        TextInput::make('social_links.facebook')
+                            ->label('Facebook')
+                            ->url()
+                            ->maxLength(255),
+                        TextInput::make('social_links.instagram')
+                            ->label('Instagram')
+                            ->url()
+                            ->maxLength(255),
+                    ]),
+                Section::make('Livraison')
+                    ->schema([
+                        Textarea::make('delivery_text')
+                            ->label('Texte d\'introduction (aussi affiché sur chaque fiche produit)')
+                            ->rows(3)
+                            ->maxLength(3000),
+                        Repeater::make('delivery_zones')
+                            ->label('Zones de livraison')
+                            ->schema([
+                                TextInput::make('zone')->label('Zone')->required()->maxLength(80),
+                                TextInput::make('delay')->label('Délai')->maxLength(80),
+                                TextInput::make('price')->label('Tarif indicatif')->maxLength(80),
+                            ])
+                            ->columns(['default' => 1, 'md' => 3])
+                            ->addActionLabel('Ajouter une zone')
+                            ->reorderable()
+                            ->maxItems(12),
+                    ]),
+                Section::make('Page « La Maison »')
+                    ->collapsed()
+                    ->schema([
+                        TextInput::make('founder_name')
+                            ->label('Nom du promoteur')
+                            ->helperText('Affiché sous sa photo, sur l\'accueil et la page La Maison.')
+                            ->maxLength(100),
+                        TextInput::make('founder_title')
+                            ->label('Titre')
+                            ->placeholder('Fondateur')
+                            ->maxLength(60),
+                        Textarea::make('about_text')
+                            ->label('Histoire de la boutique')
+                            ->rows(8)
+                            ->maxLength(5000),
+                    ]),
+                Section::make('Mentions légales')
+                    ->collapsed()
+                    ->schema([
+                        Textarea::make('legal_publisher')
+                            ->label('Éditeur du site')
+                            ->placeholder('Nom du responsable, statut, adresse, téléphone, e-mail')
+                            ->rows(3)
+                            ->maxLength(1000),
+                        Textarea::make('legal_host')
+                            ->label('Hébergeur')
+                            ->placeholder("Nom, adresse et téléphone de l'hébergeur")
+                            ->rows(3)
+                            ->maxLength(1000),
+                    ]),
+            ]);
+    }
+
+    public function content(Schema $schema): Schema
+    {
+        return $schema
+            ->components([
+                Form::make([EmbeddedSchema::make('form')])
+                    ->id('form')
+                    ->livewireSubmitHandler('save')
+                    ->footer([
+                        Actions::make([
+                            Action::make('save')
+                                ->label('Enregistrer')
+                                ->submit('save')
+                                ->keyBindings(['mod+s']),
+                        ])->sticky(),
+                    ]),
+            ]);
+    }
+
+    public function save(ShopSettings $settings): void
+    {
+        $settings->update($this->form->getState());
+
+        Notification::make()
+            ->title('Paramètres enregistrés')
+            ->success()
+            ->send();
+    }
+}

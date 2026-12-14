@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-labelledby="t">
+<title id="t">Daou Textile</title>
+<g transform="translate(0.00 0.00) scale(1.0000)">
+  <defs><mask id="ko-m" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">
+    <rect width="200" height="200" fill="#fff"/>
+    <path d="M70 92L80 70H180L170 92H134V176L110 194V92Z" fill="#000" stroke="#000" stroke-width="7" stroke-linejoin="round"/>
+  </mask></defs>
+  <path d="M36 28H98A72 72 0 0 1 98 172H36ZM62 52H98A48 48 0 0 1 98 148H62Z" fill="#FFFFFF" fill-rule="evenodd" mask="url(#ko-m)"/>
+  <path d="M70 92L80 70H180L170 92H134V176L110 194V92Z" fill="#FFFFFF"/>
+</g>
+</svg>
