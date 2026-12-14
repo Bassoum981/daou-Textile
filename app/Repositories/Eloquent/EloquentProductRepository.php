@@ -93,8 +93,9 @@ class EloquentProductRepository implements ProductRepository
             "products.related.{$product->id}.{$limit}",
             fn (): array => Product::query()
                 ->visible()
-                ->whereBelongsTo($product->category)
                 ->whereKeyNot($product->id)
+                // Même collection d'abord, puis les autres pour toujours proposer une suite.
+                ->orderByRaw('category_id = ? desc', [$product->category_id])
                 ->orderByRaw('status = ? desc', [ProductStatus::Available->value])
                 ->latest()
                 ->limit($limit)

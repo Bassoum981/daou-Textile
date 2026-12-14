@@ -102,19 +102,52 @@ if ('IntersectionObserver' in window && revealTargets.length > 0) {
 }
 
 /**
- * Galerie produit : compteur « 1 / 3 » mis à jour pendant le défilement au doigt.
+ * Galerie produit : compteur « 1 / 3 », flèches et vignettes synchronisés avec le défilement.
  */
 document.querySelectorAll('[data-gallery]').forEach((gallery) => {
+    const root = gallery.closest('[data-gallery-root]') ?? document;
     const counter = document.querySelector(gallery.dataset.gallery);
+    const thumbs = [...root.querySelectorAll('[data-gallery-thumb]')];
+    const previous = root.querySelector('[data-gallery-prev]');
+    const next = root.querySelector('[data-gallery-next]');
+    const count = gallery.children.length;
+    const currentIndex = () => Math.round(gallery.scrollLeft / gallery.clientWidth);
+    const goTo = (index) => gallery.scrollTo({ left: Math.max(0, Math.min(index, count - 1)) * gallery.clientWidth, behavior: 'smooth' });
 
-    if (!counter) {
+    const sync = () => {
+        const index = currentIndex();
+
+        if (counter) {
+            counter.textContent = String(index + 1);
+        }
+
+        thumbs.forEach((thumb, thumbIndex) => thumb.toggleAttribute('aria-current', thumbIndex === index));
+
+        if (previous && next) {
+            previous.disabled = index === 0;
+            next.disabled = index === count - 1;
+        }
+    };
+
+    gallery.addEventListener('scroll', sync, { passive: true });
+    thumbs.forEach((thumb) => thumb.addEventListener('click', () => goTo(Number(thumb.dataset.galleryThumb))));
+    previous?.addEventListener('click', () => goTo(currentIndex() - 1));
+    next?.addEventListener('click', () => goTo(currentIndex() + 1));
+});
+
+/**
+ * Boutons − / + d'un champ numérique (quantité) : respectent min et max du champ.
+ */
+document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-step]');
+    const input = button ? document.getElementById(button.dataset.stepTarget) : null;
+
+    if (!input) {
         return;
     }
 
-    gallery.addEventListener('scroll', () => {
-        const index = Math.round(gallery.scrollLeft / gallery.clientWidth) + 1;
-        counter.textContent = String(index);
-    }, { passive: true });
+    Number(button.dataset.step) > 0 ? input.stepUp() : input.stepDown();
+    input.dispatchEvent(new Event('change', { bubbles: true }));
 });
 
 /**
@@ -170,4 +203,14 @@ if (scrollProgress) {
     updateProgress();
     window.addEventListener('scroll', requestUpdate, { passive: true });
     window.addEventListener('resize', requestUpdate, { passive: true });
+}
+
+/**
+ * Onglets du catalogue : sur mobile, ramène l'onglet de la collection ouverte dans la zone visible.
+ */
+const tabs = document.querySelector('[data-tabs]');
+const activeTab = tabs?.querySelector('[aria-current]');
+
+if (tabs && activeTab && tabs.scrollWidth > tabs.clientWidth) {
+    tabs.scrollLeft = activeTab.offsetLeft - (tabs.clientWidth - activeTab.offsetWidth) / 2;
 }

@@ -35,7 +35,7 @@ interface ProductRepository
     public function findVisibleBySlug(string $slug): ?Product;
 
     /**
-     * Autres produits visibles de la même catégorie, disponibles en premier.
+     * Autres produits visibles : même catégorie d'abord, puis les autres ; disponibles en premier.
      *
      * @return Collection<int, Product>
      */

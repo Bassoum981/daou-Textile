@@ -75,15 +75,36 @@ class ProductPageTest extends TestCase
         $this->assertSame(1, $product->fresh()->views_count);
     }
 
-    public function test_related_products_come_from_the_same_category(): void
+    public function test_related_products_show_the_same_collection_first(): void
     {
         $product = Product::factory()->create();
-        $sibling = Product::factory()->for($product->category)->create(['name' => 'Bazin voisin']);
+        $sibling = Product::factory()->for($product->category)->create(['name' => 'Bazin voisin', 'created_at' => now()->subDay()]);
         Product::factory()->create(['name' => 'Autre catégorie']);
 
         $this->get("/produit/{$product->slug}")
-            ->assertSee('Dans la même catégorie')
-            ->assertSee($sibling->name)
-            ->assertDontSee('Autre catégorie');
+            ->assertSee('Dans la même collection')
+            ->assertSeeInOrder(['Bazin voisin', 'Autre catégorie']);
+    }
+
+    public function test_related_products_fall_back_to_other_collections(): void
+    {
+        $product = Product::factory()->create();
+        Product::factory()->create(['name' => 'Coton ailleurs']);
+
+        $this->get("/produit/{$product->slug}")
+            ->assertSee('À découvrir')
+            ->assertSee('Coton ailleurs');
+    }
+
+    public function test_order_form_has_quantity_stepper_and_whatsapp_button(): void
+    {
+        $product = Product::factory()->create();
+
+        $this->get("/produit/{$product->slug}")
+            ->assertOk()
+            ->assertSee('data-step="-1"', false)
+            ->assertSee('data-step="1"', false)
+            ->assertSee('name="quantity"', false)
+            ->assertSee('Commander sur WhatsApp');
     }
 }

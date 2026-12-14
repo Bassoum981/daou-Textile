@@ -37,6 +37,32 @@ class CatalogueTest extends TestCase
             ->assertDontSee('Ancien bazin');
     }
 
+    public function test_empty_collections_are_not_offered_as_tabs_but_stay_reachable(): void
+    {
+        $filled = Category::factory()->create(['name' => 'Bazin riche']);
+        $empty = Category::factory()->create(['name' => 'Tissus brodés']);
+        Product::factory()->for($filled)->create();
+
+        $this->get('/catalogue')
+            ->assertOk()
+            ->assertSee(route('catalogue.category', $filled->slug), false)
+            ->assertDontSee(route('catalogue.category', $empty->slug), false);
+
+        $this->get(route('catalogue.category', $empty->slug))
+            ->assertOk()
+            ->assertSee('aria-current="page"', false);
+    }
+
+    public function test_search_can_be_cleared_in_one_tap(): void
+    {
+        Livewire::test(self::COMPONENT)
+            ->assertDontSee('Effacer la recherche')
+            ->set('search', 'bazin')
+            ->assertSee('Effacer la recherche')
+            ->set('search', '')
+            ->assertDontSee('Effacer la recherche');
+    }
+
     public function test_category_page_only_lists_its_products(): void
     {
         $bazin = Category::factory()->create(['name' => 'Bazin riche', 'slug' => 'bazin-riche']);

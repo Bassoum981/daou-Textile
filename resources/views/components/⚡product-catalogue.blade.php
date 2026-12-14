@@ -98,17 +98,24 @@ new class extends Component {
 <div x-data="{ refine: @js($this->hasActiveFilters() && ($minPrice !== null || $maxPrice !== null || $availableOnly)) }">
     {{-- Recherche, tri et bouton « Affiner » --}}
     <form wire:submit.prevent role="search" class="border-y border-neutral-200 dark:border-neutral-800">
-        <div class="flex flex-col gap-2 py-4 sm:flex-row sm:items-end sm:gap-10">
-            <label class="grid flex-1 gap-1">
-                <span class="sr-only">Rechercher</span>
+        <div class="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:gap-10">
+            <div class="relative flex-1">
+                <label for="recherche-catalogue" class="sr-only">Rechercher</label>
+                <x-heroicon-o-magnifying-glass class="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-neutral-400" aria-hidden="true" />
                 <input
+                    id="recherche-catalogue"
                     type="search"
                     wire:model.live.debounce.400ms="search"
                     maxlength="100"
-                    placeholder="Rechercher un tissu, une couleur, une référence"
-                    class="field border-b-0 text-sm"
+                    placeholder="Tissu, couleur, référence…"
+                    class="w-full rounded-none border border-neutral-300 bg-transparent py-3 pr-11 pl-10 text-sm text-ink transition placeholder:text-neutral-400 focus:border-ink focus:ring-0 focus:outline-none dark:border-neutral-700 dark:text-white dark:focus:border-white [&::-webkit-search-cancel-button]:hidden"
                 >
-            </label>
+                @if ($search !== '')
+                    <button type="button" wire:click="$set('search', '')" class="absolute top-1/2 right-1 flex size-10 -translate-y-1/2 items-center justify-center text-neutral-500 transition hover:text-ink dark:hover:text-white" aria-label="Effacer la recherche">
+                        <x-heroicon-o-x-mark class="size-4" aria-hidden="true" />
+                    </button>
+                @endif
+            </div>
 
             <div class="flex items-center justify-between gap-8">
                 <label class="flex items-center gap-3">
