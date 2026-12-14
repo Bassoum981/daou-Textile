@@ -35,6 +35,18 @@ class VideosPageTest extends TestCase
             ->assertDontSee('tiktok.com/player', false);
     }
 
+    public function test_videos_are_described_as_schema_org_video_objects(): void
+    {
+        $this->videoWithFile(['title' => 'Bazin bleu']);
+
+        $this->get('/videos')
+            ->assertOk()
+            ->assertSee('"@type":"VideoObject"', false)
+            ->assertSee('"name":"Bazin bleu"', false)
+            ->assertSee('"contentUrl":"', false)
+            ->assertSee('"thumbnailUrl":"', false);
+    }
+
     public function test_video_without_file_is_not_listed(): void
     {
         Video::factory()->create(['title' => 'Sans fichier']);

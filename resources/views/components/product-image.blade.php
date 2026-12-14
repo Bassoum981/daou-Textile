@@ -7,7 +7,7 @@
 
 @php
     /** @var \Spatie\MediaLibrary\MediaCollections\Models\Media|null $media */
-    $widths = ['thumb' => 400, 'medium' => 800];
+    $widths = ['thumb' => 400, 'card' => 600, 'medium' => 800];
     $generated = $media ? collect($widths)->filter(fn ($width, $conversion) => $media->hasGeneratedConversion($conversion)) : collect();
     // Tant que les conversions WebP ne sont pas prêtes (file d'attente), on sert l'original.
     $src = $media ? ($generated->isNotEmpty() ? $media->getUrl($generated->keys()->first()) : $media->getUrl()) : null;

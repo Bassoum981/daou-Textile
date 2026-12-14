@@ -55,6 +55,16 @@ class ProductPageTest extends TestCase
             ->assertDontSee('product:price:amount', false);
     }
 
+    public function test_product_page_is_shared_as_a_product(): void
+    {
+        $product = Product::factory()->create(['name' => 'Bazin bleu roi']);
+
+        $this->get(route('products.show', $product->slug))
+            ->assertOk()
+            ->assertSee('<meta property="og:type" content="product">', false)
+            ->assertSee('<meta property="og:image:alt" content="Bazin bleu roi', false);
+    }
+
     public function test_hidden_products_return_404(): void
     {
         $archived = Product::factory()->archived()->create();

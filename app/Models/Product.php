@@ -177,6 +177,11 @@ class Product extends Model implements HasMedia
             ->format('webp')
             ->quality(75);
 
+        $this->addMediaConversion('card')
+            ->fit(Fit::Crop, 600, 750)
+            ->format('webp')
+            ->quality(78);
+
         $this->addMediaConversion('medium')
             ->fit(Fit::Crop, 800, 1000)
             ->format('webp')

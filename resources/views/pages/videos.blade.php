@@ -1,8 +1,27 @@
 @php
     $tiktokUrl = $shop['social_links']['tiktok'] ?? null;
+
+    // Données structurées : chaque vidéo peut apparaître dans les résultats vidéo de Google.
+    $videoObjects = $videos->map(fn (\App\Models\Video $video): array => array_filter([
+        '@context' => 'https://schema.org',
+        '@type' => 'VideoObject',
+        'name' => $video->title,
+        'description' => $video->product
+            ? "{$video->title} — {$video->product->name}, Daou Textile, Grand Marché de Bamako."
+            : "{$video->title} — Daou Textile, Grand Marché de Bamako.",
+        'thumbnailUrl' => $video->posterUrl() ?? asset('og-image-1200x630.png'),
+        'uploadDate' => $video->created_at?->toAtomString(),
+        'contentUrl' => $video->videoFile()?->getUrl(),
+        'embedUrl' => route('videos'),
+    ]))->values();
 @endphp
 
 <x-layouts.app title="Vidéos" description="Les tissus Daou Textile en vidéo : bazin riche, coton, brodés. Couleurs et finitions de chaque arrivage.">
+    @if ($videoObjects->isNotEmpty())
+        <x-slot:head>
+            <script type="application/ld+json">{!! json_encode($videoObjects->count() === 1 ? $videoObjects->first() : $videoObjects->all(), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+        </x-slot:head>
+    @endif
     <x-page-header title="Nos tissus en vidéo" eyebrow="En mouvement" intro="Couleurs, reflets, finitions : chaque arrivage est présenté en vidéo." />
 
     <div class="mx-auto max-w-[90rem] px-6 pb-24 sm:px-8 sm:pb-36">

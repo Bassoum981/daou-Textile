@@ -32,7 +32,16 @@
     ]);
 @endphp
 
-<x-layouts.app :title="$product->name" :description="$description" :canonical="$url" :image="$cover ? $mediaUrl($cover, 'medium') : null">
+<x-layouts.app
+    :title="$product->name"
+    :description="$description"
+    :canonical="$url"
+    og-type="product"
+    :image="$cover ? $mediaUrl($cover, 'medium') : null"
+    :image-width="$cover && $cover->hasGeneratedConversion('medium') ? 800 : null"
+    :image-height="$cover && $cover->hasGeneratedConversion('medium') ? 1000 : null"
+    :image-alt="$product->name.' — '.$product->category->name.', Daou Textile'"
+>
     <x-slot:head>
         @unless ($product->isPriceOnRequest())
             <meta property="product:price:amount" content="{{ $product->price }}">

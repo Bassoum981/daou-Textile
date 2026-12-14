@@ -52,7 +52,7 @@
             @endif
         </div>
 
-        <div class="flex w-full flex-col items-center gap-3 border-t border-neutral-800 pt-6 caps-sm text-neutral-500 sm:flex-row sm:justify-between">
+        <div class="flex w-full flex-col items-center gap-3 border-t border-neutral-800 pt-6 caps-sm text-neutral-400 sm:flex-row sm:justify-between">
             <p>© {{ now()->year }} Daou Textile · Bamako</p>
             @if (Route::has('legal'))
                 <a href="{{ route('legal') }}" class="transition hover:text-white">Mentions légales</a>
