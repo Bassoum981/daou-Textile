@@ -7,7 +7,7 @@
 <div {{ $attributes->class([$aspect, 'relative overflow-hidden bg-mist dark:bg-neutral-900']) }} data-embed-container>
     <button
         type="button"
-        class="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center transition hover:bg-neutral-200/60 dark:hover:bg-neutral-800/60"
+        class="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center transition hover:bg-line/60 dark:hover:bg-neutral-800/60"
         data-embed-src="{{ $src }}"
         data-embed-title="{{ $title }}"
         @if ($allow) data-embed-allow="{{ $allow }}" @endif

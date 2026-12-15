@@ -56,7 +56,11 @@
     position: fixed;
     inset: 0;
     z-index: 0;
-    background: #111111;
+    background: #e2dcce;
+
+    @media (prefers-color-scheme: dark) {
+        background: #111111;
+    }
 
     & picture {
         display: contents;

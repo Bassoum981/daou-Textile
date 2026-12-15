@@ -46,8 +46,8 @@
 <html lang="fr">
 <head>
     <meta charset="utf-8">
-    {{-- Active les animations d'apparition seulement si JavaScript tourne (sinon tout reste visible). --}}
-    <script>document.documentElement.classList.add('js')</script>
+    {{-- Classe .js (animations d'apparition seulement si JavaScript tourne) et thème clair / sombre choisi. --}}
+    <x-site.theme-script />
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>{{ $pageTitle }}</title>
@@ -58,7 +58,7 @@
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
     <link rel="manifest" href="{{ asset('site.webmanifest') }}">
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#e2dcce" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
 
     <meta property="og:type" content="{{ $ogType }}">

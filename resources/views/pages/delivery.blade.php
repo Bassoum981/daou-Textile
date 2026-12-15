@@ -5,7 +5,7 @@
         {{-- Parcours d'une commande, du choix à la réception --}}
         <section class="mb-20 sm:mb-24" aria-labelledby="titre-etapes">
             <h2 id="titre-etapes" class="eyebrow eyebrow-rule mb-8">Comment ça se passe</h2>
-            <ol class="grid gap-px border border-neutral-200 bg-neutral-200 sm:grid-cols-3 dark:border-neutral-800 dark:bg-neutral-800">
+            <ol class="grid gap-px border border-line bg-line sm:grid-cols-3 dark:border-neutral-800 dark:bg-neutral-800">
                 @foreach ([
                     ['Choisissez', 'Parcourez les collections et notez la référence, la couleur et la quantité.'],
                     ['Commandez sur WhatsApp', 'Le message est déjà écrit. Nous confirmons le prix, la disponibilité et les frais d\'envoi.'],
@@ -23,7 +23,7 @@
         @if ($zones)
             <h2 class="eyebrow eyebrow-rule mb-8">Zones et délais</h2>
             {{-- Mobile : une fiche par zone --}}
-            <ul class="divide-y divide-neutral-200 border-y border-ink sm:hidden dark:divide-neutral-800 dark:border-white" data-reveal>
+            <ul class="divide-y divide-line border-y border-ink sm:hidden dark:divide-neutral-800 dark:border-white" data-reveal>
                 @foreach ($zones as $zone)
                     <li class="space-y-3 py-6">
                         <p class="display-title display-sm">@fr($zone['zone'])</p>
@@ -50,7 +50,7 @@
                         <th scope="col" class="py-4 font-medium">Tarif indicatif</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-neutral-200 dark:divide-neutral-800">
+                <tbody class="divide-y divide-line dark:divide-neutral-800">
                     @foreach ($zones as $zone)
                         <tr>
                             <th scope="row" class="py-6 pr-4 font-display text-base font-semibold tracking-[0.03em] sm:text-lg">@fr($zone['zone'])</th>

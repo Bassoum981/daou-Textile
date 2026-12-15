@@ -70,13 +70,13 @@
                     </div>
 
                     @if ($images->count() > 1)
-                        <p class="pointer-events-none absolute right-4 bottom-4 bg-white/90 px-3 py-1.5 caps text-ink" aria-hidden="true">
+                        <p class="pointer-events-none absolute right-4 bottom-4 bg-paper/90 px-3 py-1.5 caps text-ink" aria-hidden="true">
                             <span id="photo-courante">1</span> / {{ $images->count() }}
                         </p>
-                        <button type="button" class="absolute top-1/2 left-4 hidden size-11 -translate-y-1/2 items-center justify-center bg-white/90 text-ink transition hover:bg-white disabled:opacity-0 lg:flex" data-gallery-prev aria-label="Photo précédente" disabled>
+                        <button type="button" class="absolute top-1/2 left-4 hidden size-11 -translate-y-1/2 items-center justify-center bg-paper/90 text-ink transition hover:bg-paper disabled:opacity-0 lg:flex" data-gallery-prev aria-label="Photo précédente" disabled>
                             <x-heroicon-o-chevron-left class="size-5" aria-hidden="true" />
                         </button>
-                        <button type="button" class="absolute top-1/2 right-4 hidden size-11 -translate-y-1/2 items-center justify-center bg-white/90 text-ink transition hover:bg-white disabled:opacity-0 lg:flex" data-gallery-next aria-label="Photo suivante">
+                        <button type="button" class="absolute top-1/2 right-4 hidden size-11 -translate-y-1/2 items-center justify-center bg-paper/90 text-ink transition hover:bg-paper disabled:opacity-0 lg:flex" data-gallery-next aria-label="Photo suivante">
                             <x-heroicon-o-chevron-right class="size-5" aria-hidden="true" />
                         </button>
                     @endif
@@ -132,7 +132,7 @@
                     <div class="grid gap-2">
                         <label for="quantite" class="field-label">Quantité ({{ $product->unit->perUnitLabel() }}s)</label>
                         {{-- Boutons − / + affichés seulement avec JavaScript ; sinon le champ seul suffit --}}
-                        <div class="flex h-12 items-stretch border border-neutral-300 dark:border-neutral-700">
+                        <div class="flex h-12 items-stretch border border-line-strong dark:border-neutral-700">
                             <button type="button" class="hidden w-12 shrink-0 items-center justify-center text-lg transition hover:bg-mist [.js_&]:flex dark:hover:bg-neutral-900" data-step="-1" data-step-target="quantite" aria-label="Diminuer la quantité">−</button>
                             <input id="quantite" type="number" name="quantity" min="1" max="1000" value="{{ $product->unit === \App\Enums\ProductUnit::Meter ? 3 : 1 }}" inputmode="numeric" required class="w-full min-w-0 flex-1 border-0 bg-transparent text-center text-base focus:ring-0 focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none">
                             <button type="button" class="hidden w-12 shrink-0 items-center justify-center text-lg transition hover:bg-mist [.js_&]:flex dark:hover:bg-neutral-900" data-step="1" data-step-target="quantite" aria-label="Augmenter la quantité">+</button>
@@ -172,7 +172,7 @@
             </form>
 
             {{-- Détails repliables --}}
-            <div class="mt-12 divide-y divide-neutral-200 border-y border-neutral-200 dark:divide-neutral-800 dark:border-neutral-800">
+            <div class="mt-12 divide-y divide-line border-y border-line dark:divide-neutral-800 dark:border-neutral-800">
                 @if ($product->description)
                     <details class="group" open>
                         <summary class="flex cursor-pointer list-none items-center justify-between py-5 caps font-medium [&::-webkit-details-marker]:hidden">
@@ -215,7 +215,7 @@
     @endif
 
     {{-- Barre de commande mobile : visible quand le bouton principal est hors de l'écran (resources/js/app.js) --}}
-    <div class="order-bar fixed inset-x-0 bottom-0 z-30 hidden translate-y-full border-t border-neutral-200 bg-white/95 px-4 py-3 transition-transform duration-500 ease-(--ease-luxe) lg:hidden dark:border-neutral-800 dark:bg-ink/95" data-order-bar>
+    <div class="order-bar fixed inset-x-0 bottom-0 z-30 hidden translate-y-full border-t border-line bg-paper/95 px-4 py-3 transition-transform duration-500 ease-(--ease-luxe) lg:hidden dark:border-neutral-800 dark:bg-ink/95" data-order-bar>
         <div class="flex items-center gap-4">
             <div class="min-w-0 flex-1">
                 <p class="truncate font-display text-sm font-semibold tracking-[0.03em]">{{ $product->name }}</p>

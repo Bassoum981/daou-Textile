@@ -6,38 +6,30 @@
 @endphp
 
 <x-layouts.app :overlay-header="true">
-    {{-- Ouverture : couverture du kit (fond texturé noir) recomposée en HTML, texte net et indexable --}}
-    <section class="relative isolate -mt-16 flex h-[85svh] min-h-[34rem] items-center justify-center overflow-hidden bg-ink text-white sm:-mt-20 sm:h-[94svh]">
-        <picture>
-            <source type="image/webp" media="(max-width: 1023px)" srcset="{{ asset('images/cover/daou-cover-fond-1080.webp') }}">
-            <source type="image/webp" srcset="{{ asset('images/cover/daou-cover-fond-1920x1080.webp') }}">
-            <img
-                src="{{ asset('images/cover/daou-cover-fond-1920x1080.jpg') }}"
-                alt=""
-                width="1920"
-                height="1080"
-                class="hero-image absolute inset-0 -z-10 size-full object-cover"
-                fetchpriority="high"
-                decoding="async"
-            >
-        </picture>
+    {{-- Ouverture : couverture du kit (sable en mode clair, noire en mode sombre) recomposée en HTML, texte net et indexable --}}
+    <section class="relative isolate -mt-16 flex min-h-[max(34rem,85svh)] flex-col items-center overflow-hidden bg-sable text-ink sm:-mt-20 sm:min-h-[max(34rem,94svh)] dark:bg-ink dark:text-white">
+        <x-site.cover-image class="hero-image" priority />
 
-        <div class="flex flex-col items-center gap-6 px-6 pt-16 text-center sm:gap-7">
-            <img src="{{ asset('images/logo/daou-monogramme-negatif.svg') }}" alt="" class="hero-logo h-28 w-auto sm:h-40 lg:h-48" style="--hero-delay: 600ms" width="200" height="200">
+        {{-- Le contenu occupe l'espace libre et s'y centre ; « Défiler » reste dessous, sans jamais le chevaucher. --}}
+        <div class="flex flex-1 flex-col items-center justify-center gap-6 px-6 pt-24 pb-8 text-center sm:gap-7 sm:pt-28">
+            <picture>
+                <source srcset="{{ asset('images/logo/daou-monogramme-negatif.svg') }}" media="(prefers-color-scheme: dark)" data-dark-source>
+                <img src="{{ asset('images/logo/daou-monogramme-couleur.svg') }}" alt="" class="hero-logo h-28 w-auto sm:h-40 lg:h-48" style="--hero-delay: 600ms" width="200" height="200">
+            </picture>
             <h1 class="hero-title display-title display-xl tracking-[0.08em] uppercase" style="--hero-delay: 1100ms">Daou Textile</h1>
-            <p class="hero-rise flex items-center gap-4 caps font-medium [--caps-tracking:0.3em] text-white/90 sm:text-sm" style="--hero-delay: 1700ms">
+            <p class="hero-rise flex items-center gap-4 caps font-medium [--caps-tracking:0.3em] text-ink/85 sm:text-sm dark:text-white/90" style="--hero-delay: 1700ms">
                 <span class="h-px w-8 bg-brand sm:w-14" aria-hidden="true"></span>
                 Bazin · Tissus · Brodé
                 <span class="h-px w-8 bg-brand sm:w-14" aria-hidden="true"></span>
             </p>
-            <p class="hero-rise caps-sm [--caps-tracking:0.3em] text-white/55 sm:text-xs" style="--hero-delay: 2100ms">Grand Marché · Bamako</p>
-            <a href="{{ route('catalogue.index') }}" class="hero-rise btn-light mt-4" style="--hero-delay: 2500ms">Découvrir les collections</a>
+            <p class="hero-rise caps-sm [--caps-tracking:0.3em] text-ink/70 sm:text-xs dark:text-white/55" style="--hero-delay: 2100ms">Grand Marché · Bamako</p>
+            <a href="{{ route('catalogue.index') }}" class="hero-rise btn-outline mt-4" style="--hero-delay: 2500ms">Découvrir les collections</a>
         </div>
 
         {{-- Invitation à défiler : un filet qui s'écoule, effacé dès le premier défilement --}}
-        <div class="hero-scroll pointer-events-none absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3 sm:bottom-10 [@media(max-height:640px)]:hidden" aria-hidden="true">
-            <span class="caps-sm [--caps-tracking:0.3em] text-white/50">Défiler</span>
-            <span class="hero-scroll-line relative block h-10 w-px overflow-hidden bg-white/20 sm:h-14"></span>
+        <div class="hero-scroll pointer-events-none flex flex-col items-center gap-3 pb-6 sm:pb-10 [@media(max-height:640px)]:hidden" aria-hidden="true">
+            <span class="caps-sm [--caps-tracking:0.3em] text-ink/60 dark:text-white/50">Défiler</span>
+            <span class="hero-scroll-line relative block h-10 w-px overflow-hidden bg-ink/15 text-ink sm:h-14 dark:bg-white/20 dark:text-white"></span>
         </div>
     </section>
 

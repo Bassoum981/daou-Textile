@@ -7,7 +7,7 @@
 @endphp
 
 <picture>
-    <source srcset="{{ asset("images/logo/{$file}-negatif.svg") }}" media="(prefers-color-scheme: dark)">
+    <source srcset="{{ asset("images/logo/{$file}-negatif.svg") }}" media="(prefers-color-scheme: dark)" data-dark-source>
     <img
         src="{{ asset("images/logo/{$file}-couleur.svg") }}"
         alt="Daou Textile"

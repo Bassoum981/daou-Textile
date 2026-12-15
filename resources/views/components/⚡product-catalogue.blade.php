@@ -97,7 +97,7 @@ new class extends Component {
 
 <div x-data="{ refine: @js($this->hasActiveFilters() && ($minPrice !== null || $maxPrice !== null || $availableOnly)) }">
     {{-- Recherche, tri et bouton « Affiner » --}}
-    <form wire:submit.prevent role="search" class="border-y border-neutral-200 dark:border-neutral-800">
+    <form wire:submit.prevent role="search" class="border-y border-line dark:border-neutral-800">
         <div class="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:gap-10">
             <div class="relative flex-1">
                 <label for="recherche-catalogue" class="sr-only">Rechercher</label>
@@ -108,10 +108,10 @@ new class extends Component {
                     wire:model.live.debounce.400ms="search"
                     maxlength="100"
                     placeholder="Tissu, couleur, référence…"
-                    class="w-full rounded-none border border-neutral-300 bg-transparent py-3 pr-11 pl-10 text-sm text-ink transition placeholder:text-neutral-400 focus:border-ink focus:ring-0 focus:outline-none dark:border-neutral-700 dark:text-white dark:focus:border-white [&::-webkit-search-cancel-button]:hidden"
+                    class="w-full rounded-none border border-line-strong bg-transparent py-3 pr-11 pl-10 text-sm text-ink transition placeholder:text-muted focus:border-ink focus:ring-0 focus:outline-none dark:border-neutral-700 dark:text-white dark:focus:border-white [&::-webkit-search-cancel-button]:hidden"
                 >
                 @if ($search !== '')
-                    <button type="button" wire:click="$set('search', '')" class="absolute top-1/2 right-1 flex size-10 -translate-y-1/2 items-center justify-center text-neutral-500 transition hover:text-ink dark:hover:text-white" aria-label="Effacer la recherche">
+                    <button type="button" wire:click="$set('search', '')" class="absolute top-1/2 right-1 flex size-10 -translate-y-1/2 items-center justify-center text-neutral-600 transition hover:text-ink dark:hover:text-white" aria-label="Effacer la recherche">
                         <x-heroicon-o-x-mark class="size-4" aria-hidden="true" />
                     </button>
                 @endif
@@ -134,7 +134,7 @@ new class extends Component {
             </div>
         </div>
 
-        <div id="affiner" x-show="refine" x-collapse.duration.500ms x-cloak class="grid gap-6 border-t border-neutral-200 py-6 sm:grid-cols-3 sm:items-end dark:border-neutral-800">
+        <div id="affiner" x-show="refine" x-collapse.duration.500ms x-cloak class="grid gap-6 border-t border-line py-6 sm:grid-cols-3 sm:items-end dark:border-neutral-800">
             <label class="grid gap-1">
                 <span class="field-label">Prix minimum (F CFA)</span>
                 <input type="number" inputmode="numeric" min="0" step="500" wire:model.blur="minPrice" class="field">

@@ -10,7 +10,7 @@
 
 <div>
     @if ($paginator->hasPages())
-        <nav aria-label="Pagination" class="flex items-center justify-between gap-4 border-t border-neutral-200 pt-6 dark:border-neutral-800">
+        <nav aria-label="Pagination" class="flex items-center justify-between gap-4 border-t border-line pt-6 dark:border-neutral-800">
             <button
                 type="button"
                 wire:click="previousPage('{{ $pageName }}')"
@@ -31,14 +31,14 @@
                                 @if ($page == $paginator->currentPage())
                                     <span class="{{ $linkClass }} border-b border-ink dark:border-white" aria-current="page">{{ $page }}</span>
                                 @else
-                                    <button type="button" wire:click="gotoPage({{ $page }}, '{{ $pageName }}')" x-on:click="{{ $scrollToTop }}" class="{{ $linkClass }} text-neutral-500 hover:text-ink dark:text-neutral-400 dark:hover:text-white" aria-label="Page {{ $page }}">{{ $page }}</button>
+                                    <button type="button" wire:click="gotoPage({{ $page }}, '{{ $pageName }}')" x-on:click="{{ $scrollToTop }}" class="{{ $linkClass }} text-neutral-600 hover:text-ink dark:text-neutral-400 dark:hover:text-white" aria-label="Page {{ $page }}">{{ $page }}</button>
                                 @endif
                             </li>
                         @endforeach
                     @endif
                 @endforeach
             </ol>
-            <p class="{{ $linkClass }} text-neutral-500 sm:hidden">{{ $paginator->currentPage() }} / {{ $paginator->lastPage() }}</p>
+            <p class="{{ $linkClass }} text-neutral-600 sm:hidden">{{ $paginator->currentPage() }} / {{ $paginator->lastPage() }}</p>
 
             <button
                 type="button"

@@ -54,7 +54,7 @@
             </section>
         </div>
 
-        <section class="space-y-6 lg:border-l lg:border-neutral-200 lg:pl-24 dark:lg:border-neutral-800" aria-labelledby="titre-formulaire" data-reveal>
+        <section class="space-y-6 lg:border-l lg:border-line lg:pl-24 dark:lg:border-neutral-800" aria-labelledby="titre-formulaire" data-reveal>
             <h2 id="titre-formulaire" class="eyebrow eyebrow-rule">Nous écrire</h2>
             <p class="display-title display-sm">Laissez votre numéro, nous vous rappelons.</p>
             <livewire:contact-form />

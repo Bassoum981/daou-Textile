@@ -83,10 +83,22 @@ class HomePageTest extends TestCase
     {
         $this->get('/')
             ->assertOk()
+            ->assertSee('images/cover/clair/daou-cover-clair-fond-desktop-1920x1080.webp', false)
             ->assertSee('images/cover/daou-cover-fond-1920x1080.webp', false)
+            ->assertSee('images/logo/daou-monogramme-couleur.svg', false)
             ->assertSee('images/logo/daou-monogramme-negatif.svg', false)
             ->assertSee('data-overlay', false)
             ->assertSeeInOrder(['Daou Textile', 'Bazin · Tissus · Brodé', 'Grand Marché · Bamako', 'Découvrir les collections']);
+    }
+
+    public function test_header_offers_a_light_dark_toggle(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('data-theme-toggle', false)
+            ->assertSee('Changer de thème (clair ou sombre)')
+            ->assertSee("localStorage.getItem('theme')", false)
+            ->assertSee('data-dark-source', false);
     }
 
     public function test_empty_collections_are_hidden_on_home(): void

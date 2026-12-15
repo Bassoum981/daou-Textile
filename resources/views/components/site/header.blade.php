@@ -4,7 +4,7 @@
 
 {{-- Pas de backdrop-filter ici : il confinerait le menu mobile « fixed » à la hauteur de l'en-tête. --}}
 {{-- overlay : transparent sur la photo d'ouverture, blanc dès qu'on défile (resources/js/app.js). --}}
-<header class="site-header sticky top-0 z-40 border-b border-neutral-200/70 bg-white transition-colors duration-700 dark:border-neutral-800 dark:bg-ink" @if ($overlay) data-overlay @endif>
+<header class="site-header sticky top-0 z-40 border-b border-line bg-paper transition-colors duration-700 dark:border-neutral-800 dark:bg-ink" @if ($overlay) data-overlay @endif>
     {{-- Barre de progression de lecture : se remplit en rouge au fil du défilement (resources/js/app.js) --}}
     <div class="pointer-events-none absolute inset-x-0 -bottom-px z-10 h-0.5 origin-left bg-brand will-change-transform" style="transform: scaleX(0)" data-scroll-progress aria-hidden="true"></div>
     <div class="mx-auto flex h-16 max-w-[90rem] items-center justify-between gap-6 px-4 sm:h-20 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr]">
@@ -17,19 +17,21 @@
         {{-- Centre : navigation desktop --}}
         <nav class="hidden items-center gap-6 lg:flex xl:gap-8" aria-label="Navigation principale">
             {{-- Trait rouge sous l'onglet ouvert ; il se dessine aussi au survol des autres --}}
-            <x-site.nav-links with-home active-class="!text-ink dark:!text-white after:!scale-x-100" class="relative py-2 caps font-medium text-neutral-500 transition duration-500 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-500 after:ease-(--ease-luxe) hover:text-ink hover:after:scale-x-100 dark:text-neutral-400 dark:hover:text-white" />
+            <x-site.nav-links with-home active-class="!text-ink dark:!text-white after:!scale-x-100" class="relative py-2 caps font-medium text-neutral-600 transition duration-500 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-500 after:ease-(--ease-luxe) hover:text-ink hover:after:scale-x-100 dark:text-neutral-400 dark:hover:text-white" />
         </nav>
 
         {{-- Droite : téléphone, commande et menu mobile (sans JavaScript) --}}
         <div class="flex items-center justify-end gap-2 sm:gap-6">
             @if ($phones)
-                <a href="tel:{{ \App\Support\PhoneNumber::normalize($phones[0]) }}" class="hidden caps font-medium text-neutral-500 transition hover:text-ink xl:inline dark:text-neutral-400 dark:hover:text-white">
+                <a href="tel:{{ \App\Support\PhoneNumber::normalize($phones[0]) }}" class="hidden caps font-medium whitespace-nowrap text-neutral-600 transition hover:text-ink min-[1400px]:inline dark:text-neutral-400 dark:hover:text-white">
                     {{ $phones[0] }}
                 </a>
             @endif
             @if ($whatsappUrl)
                 <a href="{{ route('whatsapp.order', ['source' => 'home_page']) }}" rel="nofollow" class="link-luxe hidden sm:inline-flex">Commander</a>
             @endif
+
+            <x-site.theme-toggle class="-mr-1 lg:-mr-3" />
 
             <details class="mobile-menu group lg:hidden">
                 <summary class="relative z-50 -mr-2 flex size-11 cursor-pointer list-none items-center justify-center group-open:text-ink dark:group-open:text-white [&::-webkit-details-marker]:hidden" aria-label="Ouvrir ou fermer le menu">

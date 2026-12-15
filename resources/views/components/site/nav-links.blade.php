@@ -20,7 +20,7 @@
 
 @if ($variant === 'mobile')
     {{-- Menu mobile : une ligne par page, toute la ligne est cliquable, page courante marquée en rouge. --}}
-    <ul class="divide-y divide-neutral-200 border-y border-neutral-200 dark:divide-neutral-800 dark:border-neutral-800">
+    <ul class="divide-y divide-line border-y border-line dark:divide-neutral-800 dark:border-neutral-800">
         @foreach ($links as $route => $label)
             @php($active = $isActive($route))
             <li>
@@ -29,7 +29,7 @@
                     @class([
                         'group/link flex items-center gap-4 py-4 transition duration-300',
                         'text-ink dark:text-white' => $active,
-                        'text-neutral-500 hover:text-ink dark:text-neutral-400 dark:hover:text-white' => ! $active,
+                        'text-neutral-600 hover:text-ink dark:text-neutral-400 dark:hover:text-white' => ! $active,
                     ])
                     @if ($active) aria-current="page" @endif
                 >

@@ -13,15 +13,39 @@
     --font-display: var(--font-cinzel), 'Trajan Pro', Georgia, serif;
 
     --color-brand: #ee3338;
-    /* Rouge assombri : texte rouge sur blanc et boutons à texte blanc (contraste AA ≥ 4,5:1). */
-    --color-brand-dark: #c9252a;
+    /*
+     * Rouge assombri : texte rouge et boutons à texte blanc. #c9252a du kit ne donne que 4,1:1 sur le
+     * fond sable : assombri pour garder le contraste AA (4,8:1 sur sable, 6,6:1 sur blanc).
+     */
+    --color-brand-dark: #b42127;
     --color-ink: #111111;
-    --color-paper: #ffffff;
-    --color-mist: #f4f4f4;
-    --color-muted: #6b6b6b;
+    /* Mode clair : fond sable du kit (cover-mode-clair) sur tout le site, jamais de blanc. */
+    --color-paper: #e2dcce;
+    --color-sable: #e2dcce;
+    /* Sable éclairci : sections alternées, fonds des photos en chargement. */
+    --color-mist: #ebe6dc;
+    /* Sable foncé du kit : filets et séparateurs ; version appuyée pour les champs et contours. */
+    --color-line: #cfc6b2;
+    --color-line-strong: #b5aa92;
+    /* Gris de texte secondaire : 5,3:1 sur sable. */
+    --color-muted: #575757;
 }
 
-@custom-variant dark (@media (prefers-color-scheme: dark));
+/*
+ * Mode sombre : choix enregistré par le bouton de l'en-tête (html.dark / html.light, voir
+ * components/site/theme-script), sinon réglage du système.
+ */
+@custom-variant dark {
+    &:where(.dark, .dark *) {
+        @slot;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        &:where(:root:not(.light), :root:not(.light) *) {
+            @slot;
+        }
+    }
+}
 
 /*
  * Langage « maison » : beaucoup d'espace, angles droits, filets fins, capitales espacées,
@@ -35,6 +59,15 @@
 @layer base {
     html {
         scroll-behavior: smooth;
+        color-scheme: light dark;
+    }
+
+    html.light {
+        color-scheme: light;
+    }
+
+    html.dark {
+        color-scheme: dark;
     }
 
     ::selection {
@@ -42,10 +75,12 @@
         color: #fff;
     }
 
-    @media (prefers-color-scheme: dark) {
-        ::selection {
-            background: #fff;
-            color: var(--color-ink);
+    html {
+        @variant dark {
+            & ::selection {
+                background: #fff;
+                color: var(--color-ink);
+            }
         }
     }
 }
@@ -118,7 +153,7 @@
     }
 
     .btn-light {
-        @apply btn border border-white/70 text-white hover:bg-white hover:text-ink;
+        @apply btn border border-white/70 text-white hover:bg-paper hover:text-ink;
     }
 
     /* Lien souligné qui se dessine au survol. */
@@ -135,7 +170,7 @@
 
     /* Champs : simple filet inférieur. */
     .field {
-        @apply w-full rounded-none border-0 border-b border-neutral-300 bg-transparent px-0 py-3 text-base text-ink placeholder:text-muted focus:border-ink focus:ring-0 focus:outline-none dark:border-neutral-700 dark:text-white dark:focus:border-white;
+        @apply w-full rounded-none border-0 border-b border-line-strong bg-transparent px-0 py-3 text-base text-ink placeholder:text-muted focus:border-ink focus:ring-0 focus:outline-none dark:border-neutral-700 dark:text-white dark:focus:border-white;
     }
 
     .field-label {
@@ -225,13 +260,20 @@
 }
 
 /*
- * En-tête superposé à la photo d'accueil (JavaScript requis ; sans lui l'en-tête reste blanc).
+ * En-tête superposé à la couverture (JavaScript requis ; sans lui l'en-tête reste plein).
  * .is-scrolled est posé par resources/js/app.js dès qu'on quitte le haut de page.
+ * Texte noir sur la couverture sable (mode clair), blanc sur la couverture noire (mode sombre).
  */
 .js .site-header[data-overlay]:not(.is-scrolled):not(:has(details[open])) {
+    --overlay-ink: var(--color-ink);
+
     background-color: transparent;
     border-color: transparent;
-    color: #fff;
+    color: var(--overlay-ink);
+
+    @variant dark {
+        --overlay-ink: #fff;
+    }
 
     /* Le grand monogramme de la couverture suffit : celui de l'en-tête attend le premier défilement. */
     & .logo-default {
@@ -241,12 +283,12 @@
     }
 
     & nav a {
-        color: rgb(255 255 255 / 0.85);
+        color: color-mix(in srgb, var(--overlay-ink) 75%, transparent);
     }
 
     & nav a:hover,
     & nav a[aria-current] {
-        color: #fff !important;
+        color: var(--overlay-ink) !important;
     }
 }
 
@@ -377,8 +419,54 @@ html:has(.mobile-menu[open]) {
     inset-inline: 0;
     top: 0;
     height: 40%;
-    background: #fff;
+    background: currentColor;
     transform: translateY(-100%);
+}
+
+/*
+ * Changement de mode (components/site/theme-script) : le nouveau mode s'étend en cercle depuis le bouton.
+ * Toute la page est capturée d'un seul bloc (les noms de transition de l'en-tête, du bouton WhatsApp et des
+ * photos sont suspendus) ; l'ancien état reste immobile dessous.
+ */
+html.theme-transition * {
+    view-transition-name: none !important;
+}
+
+html.theme-transition::view-transition-old(root) {
+    animation: none;
+}
+
+html.theme-transition::view-transition-new(root) {
+    animation: theme-reveal 0.65s var(--ease-luxe) both;
+}
+
+@keyframes theme-reveal {
+    from {
+        clip-path: circle(0 at var(--theme-x) var(--theme-y));
+    }
+
+    to {
+        clip-path: circle(var(--theme-r) at var(--theme-x) var(--theme-y));
+    }
+}
+
+/* Icônes du bouton : la lune tourne et s'efface, le soleil arrive (et inversement). */
+@media (prefers-reduced-motion: no-preference) {
+    .theme-icon {
+        transition:
+            transform 0.6s var(--ease-luxe),
+            opacity 0.4s var(--ease-luxe);
+    }
+}
+
+/* Navigateurs sans View Transitions : fondu des couleurs le temps de la bascule. */
+html.theme-fade,
+html.theme-fade * {
+    transition:
+        background-color 0.45s var(--ease-luxe),
+        border-color 0.45s var(--ease-luxe),
+        color 0.45s var(--ease-luxe),
+        fill 0.45s var(--ease-luxe) !important;
 }
 
 @media (prefers-reduced-motion: no-preference) {

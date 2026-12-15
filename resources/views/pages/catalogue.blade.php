@@ -11,7 +11,7 @@
     ]));
     $tabClass = 'block shrink-0 border-b-2 pb-2 caps font-medium whitespace-nowrap transition duration-500';
     $activeTab = 'border-brand text-ink dark:text-white';
-    $idleTab = 'border-transparent text-neutral-500 hover:border-neutral-300 hover:text-ink dark:text-neutral-400 dark:hover:border-neutral-700 dark:hover:text-white';
+    $idleTab = 'border-transparent text-neutral-600 hover:border-line-strong hover:text-ink dark:text-neutral-400 dark:hover:border-neutral-700 dark:hover:text-white';
     // Les collections vides restent accessibles par leur URL mais ne sont pas proposées.
     $tabs = $categories->filter(fn ($item) => $item->visible_products_count > 0 || $category?->is($item));
 @endphp

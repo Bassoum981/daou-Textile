@@ -34,7 +34,7 @@
         <h2 id="titre-engagements" class="sr-only">Nos engagements</h2>
         <ol class="grid gap-14 sm:grid-cols-3 sm:gap-10">
             @foreach ($values as [$title, $text])
-                <li class="flex flex-col items-center gap-4 border-t border-neutral-200 pt-8 text-center dark:border-neutral-800" data-reveal style="--reveal-delay: {{ $loop->index * 150 }}ms">
+                <li class="flex flex-col items-center gap-4 border-t border-line pt-8 text-center dark:border-neutral-800" data-reveal style="--reveal-delay: {{ $loop->index * 150 }}ms">
                     <span class="font-display text-sm text-brand-dark dark:text-brand">0{{ $loop->iteration }}</span>
                     <h3 class="display-title display-sm">{{ $title }}</h3>
                     <p class="max-w-xs leading-relaxed text-neutral-600 dark:text-neutral-400">{{ $text }}</p>
