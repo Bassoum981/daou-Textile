@@ -1,0 +1,93 @@
+/* Daou Textile — Couverture mode clair
+   À importer après web/brand.css (réutilise --dt-red, --dt-black, --dt-font-*) */
+
+:root {
+  --dt-sable: #E2DCCE;        /* fond clair de la couverture */
+  --dt-sable-dark: #CFC6B2;   /* bordures, séparateurs sur fond sable */
+  --dt-ink-sable: #4A3F2C;    /* teinte du motif damassé */
+}
+
+.dt-cover {
+  position: relative;
+  min-height: 100svh;          /* plein écran, barre d'adresse mobile prise en compte */
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background-color: var(--dt-sable); /* évite un flash pendant le chargement */
+  color: var(--dt-black);
+}
+
+.dt-cover picture,
+.dt-cover__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.dt-cover__img {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Contenu HTML (variante :overlay="true") */
+.dt-cover__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2rem 1.25rem;
+  text-align: center;
+}
+
+.dt-cover__logo {
+  width: min(70vw, 480px);
+  height: auto;
+}
+
+.dt-cover__title {
+  margin: 0;
+  font-family: var(--dt-font-body);
+  font-weight: 500;
+  font-size: clamp(0.8rem, 1.4vw, 1rem);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgb(17 17 17 / 0.65);
+}
+
+.dt-cover .dt-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: 999px;
+  background: var(--dt-black);
+  color: #fff;
+  font-family: var(--dt-font-body);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+.dt-cover .dt-btn:hover { background: var(--dt-red); }
+.dt-cover .dt-btn:focus-visible {
+  outline: 2px solid var(--dt-red);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dt-cover .dt-btn { transition: none; }
+}
