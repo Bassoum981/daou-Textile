@@ -6,6 +6,7 @@ use App\Enums\ProductStatus;
 use App\Filament\Resources\Products\ProductResource;
 use App\Filament\Widgets\MostOrderedProducts;
 use App\Filament\Widgets\MostViewedProducts;
+use App\Filament\Widgets\QuickActions;
 use App\Filament\Widgets\ShopOverview;
 use App\Filament\Widgets\WhatsappClicksChart;
 use App\Models\ContactMessage;
@@ -107,5 +108,28 @@ class DashboardTest extends TestCase
             ->assertOk()
             ->assertSee('12 vues')
             ->assertSee('2 clics WhatsApp');
+    }
+
+    public function test_dashboard_tiles_lead_to_daily_tasks_and_show_unread_messages(): void
+    {
+        ContactMessage::factory()->count(2)->create();
+
+        $this->get('/admin')
+            ->assertOk()
+            ->assertSeeLivewire(QuickActions::class);
+
+        Livewire::test(QuickActions::class)
+            ->assertSee(['Ajouter un produit', 'Mes produits', 'Infos de la boutique', 'Voir le site', 'Aide'])
+            ->assertSee('2 nouveaux messages')
+            ->assertSee(ProductResource::getUrl('create'), false);
+    }
+
+    public function test_help_page_explains_daily_tasks(): void
+    {
+        $this->get('/admin/aide')
+            ->assertOk()
+            ->assertSee('Ajouter un produit')
+            ->assertSee('Marquer un produit épuisé')
+            ->assertSee('Répondre sur WhatsApp');
     }
 }

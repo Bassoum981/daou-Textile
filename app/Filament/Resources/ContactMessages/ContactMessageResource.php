@@ -4,6 +4,7 @@ namespace App\Filament\Resources\ContactMessages;
 
 use App\Filament\Resources\ContactMessages\Pages\ManageContactMessages;
 use App\Models\ContactMessage;
+use App\Support\PhoneNumber;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Actions\BulkAction;
@@ -112,9 +113,18 @@ class ContactMessageResource extends Resource
                     ->trueLabel('Lus')
                     ->falseLabel('Non lus'),
             ])
+            ->emptyStateIcon(Heroicon::OutlinedInboxArrowDown)
+            ->emptyStateHeading('Aucun message pour le moment')
+            ->emptyStateDescription('Les messages envoyés depuis la page Contact du site arrivent ici.')
             ->recordActions([
                 ViewAction::make()
                     ->label('Lire'),
+                Action::make('replyOnWhatsapp')
+                    ->label('Répondre sur WhatsApp')
+                    ->icon(Heroicon::OutlinedChatBubbleLeftRight)
+                    ->color('success')
+                    ->url(fn (ContactMessage $record): ?string => ($number = PhoneNumber::forWhatsapp($record->phone)) ? 'https://wa.me/'.$number : null, shouldOpenInNewTab: true)
+                    ->visible(fn (ContactMessage $record): bool => filled(PhoneNumber::forWhatsapp($record->phone))),
                 Action::make('markAsRead')
                     ->label('Marquer comme lu')
                     ->icon(Heroicon::OutlinedCheck)

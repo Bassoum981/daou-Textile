@@ -6,6 +6,7 @@ use App\Filament\Resources\Videos\Pages\ManageVideos;
 use App\Models\Product;
 use App\Models\Video;
 use BackedEnum;
+use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Select;
@@ -104,8 +105,12 @@ class VideoResource extends Resource
                 ToggleColumn::make('is_active')
                     ->label('Visible'),
             ])
+            ->reorderRecordsTriggerAction(fn (Action $action): Action => $action->label('Changer l\'ordre'))
+            ->emptyStateHeading('Aucune vidéo pour le moment')
+            ->emptyStateDescription('Ajoutez une courte vidéo verticale (15 à 30 secondes) de vos tissus.')
             ->recordActions([
-                EditAction::make(),
+                EditAction::make()
+                    ->label('Modifier'),
                 DeleteAction::make(),
             ]);
     }

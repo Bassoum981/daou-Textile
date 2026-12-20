@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Categories;
 use App\Filament\Resources\Categories\Pages\ManageCategories;
 use App\Models\Category;
 use BackedEnum;
+use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\TextInput;
@@ -39,17 +40,13 @@ class CategoryResource extends Resource
         return $schema
             ->components([
                 TextInput::make('name')
-                    ->label('Nom')
+                    ->label('Nom de la catégorie')
+                    ->placeholder('Ex. Bazin riche')
                     ->required()
                     ->maxLength(100),
-                TextInput::make('slug')
-                    ->label('Adresse web (slug)')
-                    ->helperText('Laisser vide pour la générer depuis le nom.')
-                    ->alphaDash()
-                    ->maxLength(120)
-                    ->unique(ignoreRecord: true),
                 Toggle::make('is_active')
                     ->label('Visible sur le site')
+                    ->helperText('Décochez pour cacher la catégorie et ses produits sans rien supprimer.')
                     ->default(true),
             ]);
     }
@@ -70,8 +67,16 @@ class CategoryResource extends Resource
                 ToggleColumn::make('is_active')
                     ->label('Visible'),
             ])
+            ->reorderRecordsTriggerAction(fn (Action $action): Action => $action->label('Changer l\'ordre'))
             ->recordActions([
-                EditAction::make(),
+                Action::make('viewOnSite')
+                    ->label('Voir sur le site')
+                    ->icon(Heroicon::OutlinedEye)
+                    ->color('gray')
+                    ->url(fn (Category $record): string => route('catalogue.category', $record->slug), shouldOpenInNewTab: true)
+                    ->visible(fn (Category $record): bool => $record->is_active),
+                EditAction::make()
+                    ->label('Renommer'),
                 DeleteAction::make()
                     ->before(function (Category $record, DeleteAction $action): void {
                         if ($record->products()->exists()) {

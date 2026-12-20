@@ -5,7 +5,6 @@ namespace App\Filament\Resources\Products\Tables;
 use App\Enums\ProductStatus;
 use App\Models\Product;
 use Filament\Actions\Action;
-use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\EditAction;
@@ -23,7 +22,8 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 
 /**
- * Liste empilée sur mobile (photo, nom, prix, statut) avec bascule Disponible / Épuisé en un geste.
+ * Liste empilée sur mobile (photo, nom, prix, statut) : toucher un produit ouvre sa fiche ;
+ * actions visibles en toutes lettres (épuisé, voir sur le site, modifier, retirer du site).
  */
 class ProductsTable
 {
@@ -63,8 +63,8 @@ class ProductsTable
                             ->label('Disponibilité')
                             ->badge(),
                         TextColumn::make('archived_at')
-                            ->label('Archivé')
-                            ->state(fn (Product $record): ?string => $record->isArchived() ? 'Archivé' : null)
+                            ->label('Retiré du site')
+                            ->state(fn (Product $record): ?string => $record->isArchived() ? 'Retiré du site' : null)
                             ->badge()
                             ->color('warning'),
                     ]),
@@ -86,6 +86,10 @@ class ProductsTable
                     ])->visibleFrom('md'),
                 ])->from('md'),
             ])
+            ->searchPlaceholder('Chercher un produit par son nom')
+            ->emptyStateIcon(Heroicon::OutlinedShoppingBag)
+            ->emptyStateHeading('Aucun produit pour le moment')
+            ->emptyStateDescription('Ajoutez votre premier tissu : quelques photos, un nom et un prix suffisent.')
             ->filters([
                 SelectFilter::make('category')
                     ->label('Catégorie')
@@ -94,26 +98,26 @@ class ProductsTable
                     ->label('Disponibilité')
                     ->options(ProductStatus::class),
                 TernaryFilter::make('archived')
-                    ->label('Archivés')
+                    ->label('Sur le site')
                     ->attribute('archived_at')
                     ->nullable()
-                    ->placeholder('Tous')
-                    ->trueLabel('Archivés seulement')
-                    ->falseLabel('En ligne seulement')
+                    ->placeholder('Tous les produits')
+                    ->trueLabel('Retirés du site')
+                    ->falseLabel('En ligne')
                     ->default(false),
             ])
             ->recordActions([
                 self::toggleStatusAction(),
-                ActionGroup::make([
-                    EditAction::make(),
-                    self::archiveAction(),
-                    self::unarchiveAction(),
-                ]),
+                self::viewOnSiteAction(),
+                EditAction::make()
+                    ->label('Modifier'),
+                self::archiveAction(),
+                self::unarchiveAction(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
                     BulkAction::make('archive')
-                        ->label('Archiver')
+                        ->label('Retirer du site')
                         ->icon(Heroicon::OutlinedArchiveBox)
                         ->requiresConfirmation()
                         ->action(fn (Collection $records) => $records->each->update(['archived_at' => now()]))
@@ -133,13 +137,29 @@ class ProductsTable
             ]));
     }
 
+    /**
+     * Ouvre la fiche publique du produit dans un nouvel onglet, pour vérifier une modification.
+     */
+    public static function viewOnSiteAction(): Action
+    {
+        return Action::make('viewOnSite')
+            ->label('Voir sur le site')
+            ->icon(Heroicon::OutlinedEye)
+            ->color('gray')
+            ->url(fn (Product $record): string => route('products.show', $record->slug), shouldOpenInNewTab: true)
+            ->visible(fn (Product $record): bool => $record->isPubliclyVisible());
+    }
+
     public static function archiveAction(): Action
     {
         return Action::make('archive')
-            ->label('Archiver')
+            ->label('Retirer du site')
             ->icon(Heroicon::OutlinedArchiveBox)
+            ->color('gray')
             ->requiresConfirmation()
-            ->modalDescription('Le produit disparaît du site mais reste dans l\'administration.')
+            ->modalHeading('Retirer ce produit du site ?')
+            ->modalDescription('Il n\'apparaîtra plus sur le site mais reste ici : vous pourrez le remettre en ligne quand vous voulez.')
+            ->modalSubmitActionLabel('Oui, retirer du site')
             ->hidden(fn (Product $record): bool => $record->isArchived())
             ->action(fn (Product $record) => $record->update(['archived_at' => now()]));
     }

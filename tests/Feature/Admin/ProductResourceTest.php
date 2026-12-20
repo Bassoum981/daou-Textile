@@ -7,6 +7,7 @@ use App\Enums\ProductUnit;
 use App\Filament\Resources\Products\Pages\CreateProduct;
 use App\Filament\Resources\Products\Pages\EditProduct;
 use App\Filament\Resources\Products\Pages\ListProducts;
+use App\Filament\Resources\Products\ProductResource;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\User;
@@ -128,5 +129,52 @@ class ProductResourceTest extends TestCase
         Livewire::test(EditProduct::class, ['record' => $product->getRouteKey()])
             ->callAction('unarchive');
         $this->assertFalse($product->fresh()->isArchived());
+    }
+
+    public function test_edit_page_links_to_the_public_product_page_and_back_to_the_list(): void
+    {
+        $product = Product::factory()->create(['slug' => 'bazin-gold']);
+
+        Livewire::test(EditProduct::class, ['record' => $product->getRouteKey()])
+            ->assertActionVisible('viewOnSite')
+            ->assertActionHasUrl('viewOnSite', route('products.show', 'bazin-gold'))
+            ->assertActionShouldOpenUrlInNewTab('viewOnSite')
+            ->assertActionHasUrl('backToList', ProductResource::getUrl('index'))
+            ->assertSee('Retirer du site')
+            ->assertDontSee('Adresse web (slug)');
+    }
+
+    public function test_view_on_site_is_hidden_for_products_removed_from_the_site(): void
+    {
+        $product = Product::factory()->archived()->create();
+
+        Livewire::test(EditProduct::class, ['record' => $product->getRouteKey()])
+            ->assertActionHidden('viewOnSite')
+            ->assertActionVisible('unarchive');
+    }
+
+    public function test_saving_shows_a_notification_with_a_link_to_the_site(): void
+    {
+        $product = Product::factory()->create(['slug' => 'coton-blanc']);
+        $product->addMedia(UploadedFile::fake()->image('coton.jpg', 800, 1000))->toMediaCollection(Product::IMAGES_COLLECTION);
+
+        Livewire::test(EditProduct::class, ['record' => $product->getRouteKey()])
+            ->fillForm(['price' => 9000])
+            ->call('save')
+            ->assertHasNoFormErrors()
+            ->assertNotified('Modifications enregistrées');
+
+        $this->assertSame(9000, $product->fresh()->price);
+    }
+
+    public function test_list_actions_are_visible_without_a_menu(): void
+    {
+        $product = Product::factory()->create();
+
+        Livewire::test(ListProducts::class)
+            ->assertActionVisible(TestAction::make('toggleStatus')->table($product))
+            ->assertActionVisible(TestAction::make('viewOnSite')->table($product))
+            ->assertActionVisible(TestAction::make('edit')->table($product))
+            ->assertActionVisible(TestAction::make('archive')->table($product));
     }
 }
