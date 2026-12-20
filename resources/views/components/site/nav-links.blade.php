@@ -19,26 +19,23 @@
 @endphp
 
 @if ($variant === 'mobile')
-    {{-- Menu mobile : une ligne par page, toute la ligne est cliquable, page courante marquée en rouge. --}}
-    <ul class="divide-y divide-line border-y border-line dark:divide-neutral-800 dark:border-neutral-800">
+    {{-- Menu mobile sobre : Inter en casse normale, toute la ligne est cliquable, page courante marquée d'un trait rouge. --}}
+    <ul class="flex flex-col">
         @foreach ($links as $route => $label)
             @php($active = $isActive($route))
             <li>
                 <a
                     href="{{ route($route) }}"
                     @class([
-                        'group/link flex items-center gap-4 py-4 transition duration-300',
+                        'flex min-h-12 items-center justify-between gap-4 py-2.5 text-xl font-medium tracking-[-0.01em] transition duration-300',
                         'text-ink dark:text-white' => $active,
                         'text-neutral-600 hover:text-ink dark:text-neutral-400 dark:hover:text-white' => ! $active,
                     ])
                     @if ($active) aria-current="page" @endif
                 >
-                    <span @class(['w-6 caps-sm font-medium tabular-nums', 'text-brand-dark dark:text-brand' => $active, 'text-muted dark:text-neutral-400' => ! $active]) aria-hidden="true">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
-                    <span class="display-title flex-1 text-[1.45rem] leading-none">{{ $label }}</span>
+                    {{ $label }}
                     @if ($active)
                         <span class="h-px w-6 bg-brand" aria-hidden="true"></span>
-                    @else
-                        <x-heroicon-o-arrow-long-right class="size-5 -translate-x-1 opacity-50 transition duration-300 group-hover/link:translate-x-0 group-hover/link:opacity-100" aria-hidden="true" />
                     @endif
                 </a>
             </li>
