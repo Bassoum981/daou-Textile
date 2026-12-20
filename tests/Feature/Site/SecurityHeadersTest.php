@@ -36,6 +36,8 @@ class SecurityHeadersTest extends TestCase
         $this->assertStringContainsString('frame-src https://maps.google.com', $policy);
         $this->assertStringContainsString("frame-ancestors 'self'", $policy);
         $this->assertStringContainsString("object-src 'none'", $policy);
+        $this->assertStringContainsString('https://static.cloudflareinsights.com', $policy);
+        $this->assertStringContainsString("connect-src 'self' https://cloudflareinsights.com", $policy);
     }
 
     public function test_hsts_is_sent_over_https_outside_local(): void

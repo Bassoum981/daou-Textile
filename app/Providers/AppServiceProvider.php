@@ -12,6 +12,7 @@ use App\Support\CatalogCache;
 use App\Support\ShopSettings;
 use App\Support\WhatsappLink;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
@@ -43,6 +44,7 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->flushCatalogCacheOnChanges();
         $this->serveBuiltAssetsThroughTunnels();
+        $this->forceCanonicalUrlInProduction();
 
         // @fr($texte) : affiche un texte échappé avec les espaces insécables françaises.
         Blade::directive('fr', fn (string $expression): string => "<?php echo e(\\App\\Support\\Typography::fr({$expression})); ?>");
@@ -53,6 +55,26 @@ class AppServiceProvider extends ServiceProvider
                 'whatsappUrl' => app(WhatsappLink::class)->general(),
             ]);
         });
+    }
+
+    /**
+     * En production, toutes les URL générées (sitemap, canonical, Open Graph, liens) utilisent APP_URL,
+     * quel que soit le domaine par lequel la requête arrive (adresse technique Coolify, www…) :
+     * sinon la première visite par un autre domaine figerait ce domaine dans les caches.
+     */
+    public function forceCanonicalUrlInProduction(): void
+    {
+        if (! $this->app->isProduction()) {
+            return;
+        }
+
+        $rootUrl = rtrim((string) config('app.url'), '/');
+
+        URL::forceRootUrl($rootUrl);
+
+        if (str_starts_with($rootUrl, 'https://')) {
+            URL::forceScheme('https');
+        }
     }
 
     /**

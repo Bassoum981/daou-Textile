@@ -19,6 +19,9 @@ if [ "${RUN_SEEDERS:-true}" = "true" ]; then
     php artisan db:seed --force
 fi
 
+# Caches applicatifs (catalogue, sitemap, paramètres) recalculés avec le code et l'APP_URL du déploiement.
+php artisan cache:clear
+
 php artisan optimize
 
 chown -R www-data:www-data storage bootstrap/cache

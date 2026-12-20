@@ -14,6 +14,7 @@ use Symfony\Component\HttpFoundation\Response;
  * - CSP du site public : ressources du site seulement, plus Google Maps (plan chargé au clic).
  *   Livewire / Alpine exigent 'unsafe-eval' et des scripts en ligne. Le back-office Filament
  *   n'a pas de CSP (il charge ses propres scripts dynamiques) mais garde les autres en-têtes.
+ * - Cloudflare Web Analytics (statistiques de visite sans cookie) : script injecté par Cloudflare.
  * - Pas de CSP quand le serveur Vite de développement tourne (scripts servis par un autre port).
  */
 class SecurityHeaders
@@ -46,12 +47,12 @@ class SecurityHeaders
     {
         $directives = [
             "default-src 'self'",
-            "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+            "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com",
             "style-src 'self' 'unsafe-inline'",
             "img-src 'self' data: blob:",
             "media-src 'self' blob:",
             "font-src 'self'",
-            "connect-src 'self'",
+            "connect-src 'self' https://cloudflareinsights.com",
             'frame-src https://maps.google.com https://www.google.com',
             "frame-ancestors 'self'",
             "form-action 'self'",
