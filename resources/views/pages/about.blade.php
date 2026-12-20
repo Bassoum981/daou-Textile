@@ -22,11 +22,11 @@
         </div>
     </section>
 
-    <section class="bg-ink text-white">
+    <section class="border-y border-line bg-mist text-ink dark:border-transparent dark:bg-ink dark:text-white">
         <blockquote class="mx-auto flex max-w-3xl flex-col items-center gap-8 px-6 py-24 text-center sm:py-32" data-reveal>
             <span class="h-px w-10 bg-brand" aria-hidden="true"></span>
             <p class="display-title display-lg">«&nbsp;La meilleure qualité est au rendez-vous&nbsp;»</p>
-            <footer class="max-w-md text-neutral-400">La confiance dans l'exécution de vos commandes est notre priorité.</footer>
+            <footer class="max-w-md text-muted dark:text-neutral-400">La confiance dans l'exécution de vos commandes est notre priorité.</footer>
         </blockquote>
     </section>
 

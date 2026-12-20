@@ -127,12 +127,12 @@
     @endif
 
     {{-- Vidéos --}}
-    <section class="bg-ink text-white">
+    <section class="border-y border-line bg-mist text-ink dark:border-transparent dark:bg-ink dark:text-white">
         <div class="mx-auto flex max-w-3xl flex-col items-center gap-6 px-6 py-24 text-center sm:py-28" data-reveal>
-            <p class="eyebrow text-neutral-400">En mouvement</p>
+            <p class="eyebrow">En mouvement</p>
             <h2 class="display-title display-md">Nos tissus en vidéo</h2>
-            <p class="max-w-md leading-relaxed text-neutral-400">Reflets, tombé, finitions&nbsp;: chaque arrivage est présenté en vidéo.</p>
-            <a href="{{ route('videos') }}" class="btn-light mt-2">Voir les vidéos</a>
+            <p class="max-w-md leading-relaxed text-muted dark:text-neutral-400">Reflets, tombé, finitions&nbsp;: chaque arrivage est présenté en vidéo.</p>
+            <a href="{{ route('videos') }}" class="btn-outline mt-2">Voir les vidéos</a>
         </div>
     </section>
 

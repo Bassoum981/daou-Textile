@@ -152,10 +152,6 @@
         @apply btn border border-ink text-ink hover:bg-ink hover:text-white dark:border-white dark:text-white dark:hover:bg-white dark:hover:text-ink;
     }
 
-    .btn-light {
-        @apply btn border border-white/70 text-white hover:bg-paper hover:text-ink;
-    }
-
     /* Lien souligné qui se dessine au survol. */
     .link-luxe {
         @apply relative inline-flex items-center gap-2 pb-1 caps font-semibold;
