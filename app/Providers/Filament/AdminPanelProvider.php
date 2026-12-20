@@ -37,11 +37,15 @@ class AdminPanelProvider extends PanelProvider
             ->login()
             ->profile()
             // Double authentification obligatoire : code d'une appli (Google Authenticator…) + codes de secours.
-            ->multiFactorAuthentication([
-                AppAuthentication::make()
-                    ->recoverable()
-                    ->brandName('Daou Textile'),
-            ], isRequired: true)
+            // Désactivée en local (APP_ENV=local) pour développer sans téléphone ; active partout ailleurs, tests compris.
+            ->multiFactorAuthentication(
+                app()->isLocal() ? [] : [
+                    AppAuthentication::make()
+                        ->recoverable()
+                        ->brandName('Daou Textile'),
+                ],
+                isRequired: ! app()->isLocal(),
+            )
             ->brandName('Daou Textile')
             ->brandLogo(fn (): string => asset('images/logo/daou-logo-header-couleur.svg'))
             ->darkModeBrandLogo(fn (): string => asset('images/logo/daou-logo-header-negatif.svg'))
