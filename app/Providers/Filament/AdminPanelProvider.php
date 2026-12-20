@@ -4,6 +4,7 @@ namespace App\Providers\Filament;
 
 use App\Http\Middleware\NoIndex;
 use Filament\Actions\Action;
+use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\Auth\Pages\Login;
 use Filament\FontProviders\LocalFontProvider;
 use Filament\Http\Middleware\Authenticate;
@@ -35,6 +36,12 @@ class AdminPanelProvider extends PanelProvider
             ->viteTheme('resources/css/filament/admin/theme.css')
             ->login()
             ->profile()
+            // Double authentification obligatoire : code d'une appli (Google Authenticator…) + codes de secours.
+            ->multiFactorAuthentication([
+                AppAuthentication::make()
+                    ->recoverable()
+                    ->brandName('Daou Textile'),
+            ], isRequired: true)
             ->brandName('Daou Textile')
             ->brandLogo(fn (): string => asset('images/logo/daou-logo-header-couleur.svg'))
             ->darkModeBrandLogo(fn (): string => asset('images/logo/daou-logo-header-negatif.svg'))
