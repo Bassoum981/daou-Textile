@@ -3,14 +3,15 @@
 @php
     $name = trim((string) ($shop['founder_name'] ?? ''));
     $role = trim((string) ($shop['founder_title'] ?? '')) ?: 'Fondateur';
+    $portrait = app(\App\Support\FounderPortrait::class)->sources($shop['founder_portrait'] ?? null);
 @endphp
 
 <figure {{ $attributes->class('group') }}>
     <x-site.floral-frame :backdrop="$frameBackdrop">
         <div class="overflow-hidden bg-mist dark:bg-neutral-900">
             <img
-                src="{{ asset('images/maison/promoteur.webp') }}"
-                srcset="{{ asset('images/maison/promoteur-400.webp') }} 400w, {{ asset('images/maison/promoteur.webp') }} 704w"
+                src="{{ $portrait['src'] }}"
+                srcset="{{ $portrait['srcset'] }}"
                 sizes="{{ $sizes }}"
                 alt="{{ $name !== '' ? $name.', '.mb_strtolower($role).' de Daou Textile' : 'Le '.mb_strtolower($role).' de Daou Textile' }}, dans sa boutique du Grand Marché de Bamako"
                 width="704"

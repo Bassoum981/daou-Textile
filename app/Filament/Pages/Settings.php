@@ -2,10 +2,13 @@
 
 namespace App\Filament\Pages;
 
+use App\Models\Product;
+use App\Support\FounderPortrait;
 use App\Support\PhoneNumber;
 use App\Support\ShopSettings;
 use BackedEnum;
 use Filament\Actions\Action;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -37,6 +40,8 @@ class Settings extends Page
     protected static ?string $title = 'Paramètres de la boutique';
 
     protected static ?string $slug = 'parametres';
+
+    private const int MAX_PORTRAIT_SIZE_KB = 10240;
 
     /**
      * @var array<string, mixed>|null
@@ -146,6 +151,18 @@ class Settings extends Page
                             ->label('Titre')
                             ->placeholder('Fondateur')
                             ->maxLength(60),
+                        FileUpload::make('founder_portrait')
+                            ->label('Portrait du promoteur')
+                            ->helperText('Photo verticale, de préférence à la lumière du jour. Sans photo, le portrait actuel reste affiché.')
+                            ->image()
+                            ->disk(FounderPortrait::DISK)
+                            ->directory(FounderPortrait::DIRECTORY)
+                            ->visibility('public')
+                            ->acceptedFileTypes(Product::ACCEPTED_IMAGE_TYPES)
+                            ->maxSize(self::MAX_PORTRAIT_SIZE_KB)
+                            ->imageEditor()
+                            // Recadrage proposé en 4:5 ; l'image est de toute façon recadrée au centre à la conversion.
+                            ->imageEditorAspectRatioOptions(['4:5']),
                         Textarea::make('about_text')
                             ->label('Histoire de la boutique')
                             ->rows(8)
@@ -186,9 +203,21 @@ class Settings extends Page
             ]);
     }
 
-    public function save(ShopSettings $settings): void
+    public function save(ShopSettings $settings, FounderPortrait $portrait): void
     {
-        $settings->update($this->form->getState());
+        $previousPortrait = $settings->get('founder_portrait');
+        $state = $this->form->getState();
+        $newPortrait = $state['founder_portrait'] ?? null;
+
+        if (filled($newPortrait) && $newPortrait !== $previousPortrait) {
+            $portrait->process($newPortrait);
+        }
+
+        $settings->update($state);
+
+        if ($previousPortrait !== $newPortrait) {
+            $portrait->delete($previousPortrait);
+        }
 
         Notification::make()
             ->title('Paramètres enregistrés')

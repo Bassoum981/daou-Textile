@@ -30,6 +30,7 @@ class ShopSettings
         'about_text',
         'founder_name',
         'founder_title',
+        'founder_portrait',
         'tiktok_videos',
         'legal_publisher',
         'legal_host',
